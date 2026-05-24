@@ -58,6 +58,17 @@ input:focus{border-color:#D4537E;}
 .kakao-bubble{background:white;border-radius:14px 14px 14px 4px;padding:9px 13px;font-size:13px;color:#1a1a1a;margin-bottom:6px;display:inline-block;max-width:88%;line-height:1.6;}
 .kakao-row{margin-bottom:4px;}
 .kakao-read{font-size:9px;color:#8a7200;margin-left:4px;vertical-align:bottom;}
+.ins-card{background:white;border:1px solid #e8e8e8;border-radius:12px;padding:14px;margin-bottom:12px;}
+.ins-header{font-size:12px;font-weight:600;color:#1a1a1a;margin-bottom:8px;display:flex;align-items:center;gap:6px;}
+.ins-content{font-size:13px;color:#555;line-height:1.6;margin-bottom:8px;}
+.ins-stats{font-size:11px;color:#aaa;}
+.weverse-card{background:#1c1c1e;border-radius:12px;padding:14px;margin-bottom:12px;}
+.weverse-header{font-size:12px;font-weight:600;color:#fff;margin-bottom:8px;}
+.weverse-content{font-size:13px;color:#ddd;line-height:1.6;margin-bottom:8px;}
+.weverse-stats{font-size:11px;color:#888;}
+.hotpost-card{background:#fff8f0;border:1px solid #ffe0b2;border-radius:12px;padding:14px;margin-bottom:12px;}
+.hotpost-title{font-size:12px;font-weight:600;color:#e65100;margin-bottom:8px;}
+.hotpost-content{font-size:12px;color:#555;line-height:1.8;}
 .choices-label{font-size:11px;color:#aaa;letter-spacing:1px;margin-bottom:8px;}
 .choice-btn{width:100%;border:1px solid #e8e8e8;border-radius:10px;padding:10px 12px;font-size:13px;background:white;color:#1a1a1a;cursor:pointer;text-align:left;margin-bottom:6px;transition:all 0.15s;display:flex;align-items:center;gap:8px;}
 .choice-btn:hover{background:#fff0f5;border-color:#D4537E;}
@@ -71,7 +82,7 @@ input:focus{border-color:#D4537E;}
 .dot{width:6px;height:6px;border-radius:50%;background:#D4537E;animation:bonce 1.2s infinite;opacity:0.6;}
 .dot:nth-child(2){animation-delay:0.2s;}.dot:nth-child(3){animation-delay:0.4s;}
 @keyframes bonce{0%,80%,100%{transform:translateY(0);}40%{transform:translateY(-6px);opacity:1;}}
-.retry-btn{background:#f7f7f7;border:1px solid #e8e8e8;border-radius:8px;padding:8px 16px;font-size:13px;color:#888;cursor:pointer;margin-top:8px;}
+.retry-btn{background:#f7f7f7;border:1px solid #e8e8e8;border-radius:8px;padding:8px 16px;font-size:13px;color:#888;cursor:pointer;margin-top:8px;display:block;}
 .retry-btn:hover{background:#fff0f5;border-color:#D4537E;color:#D4537E;}
 .dir-title{font-size:13px;font-weight:600;color:#1a1a1a;padding-bottom:10px;border-bottom:1px solid #f0f0f0;margin-bottom:12px;}
 .dir-desc{font-size:11px;color:#aaa;line-height:1.7;margin-bottom:14px;}
@@ -92,7 +103,7 @@ input:focus{border-color:#D4537E;}
 <div id="api-bar">
   <label>AI引擎：</label>
   <select id="ai-select">
-    <option value="deepseek">🤖 DeepSeek（推荐·国内可用）</option>
+    <option value="deepseek">🤖 DeepSeek R1（推荐·国内可用）</option>
     <option value="gemini">✨ Gemini（免费·需Google账号）</option>
     <option value="claude">🌟 Claude（效果最佳·需境外卡）</option>
   </select>
@@ -118,10 +129,12 @@ input:focus{border-color:#D4537E;}
           <button class="option-btn" data-val="女爱豆"><span class="opt-key">B</span>女爱豆</button>
           <button class="option-btn" data-val="演员"><span class="opt-key">C</span>演员</button>
           <button class="option-btn" data-val="化妆师"><span class="opt-key">D</span>化妆师</button>
-          <button class="option-btn" data-val="普通大学生"><span class="opt-key">E</span>普通大学生</button>
-          <button class="option-btn" data-val="财阀千金"><span class="opt-key">F</span>财阀千金</button>
-          <button class="option-btn" data-val="海外留学生"><span class="opt-key">G</span>海外留学生</button>
-          <button class="option-btn" data-val="造型师"><span class="opt-key">H</span>造型师</button>
+          <button class="option-btn" data-val="伴舞"><span class="opt-key">E</span>伴舞</button>
+          <button class="option-btn" data-val="造型师"><span class="opt-key">F</span>造型师</button>
+          <button class="option-btn" data-val="普通大学生"><span class="opt-key">G</span>普通大学生</button>
+          <button class="option-btn" data-val="财阀千金"><span class="opt-key">H</span>财阀千金</button>
+          <button class="option-btn" data-val="海外留学生"><span class="opt-key">I</span>海外留学生</button>
+          <button class="option-btn" data-val="翻译"><span class="opt-key">J</span>翻译</button>
         </div>
       </div>
       <div class="field-block">
@@ -132,7 +145,8 @@ input:focus{border-color:#D4537E;}
           <button class="option-btn" data-val="青梅竹马"><span class="opt-key">C</span>青梅竹马</button>
           <button class="option-btn" data-val="节目认识"><span class="opt-key">D</span>节目认识</button>
           <button class="option-btn" data-val="网上认识"><span class="opt-key">E</span>网上认识</button>
-          <button class="option-btn" data-val="隐藏暗恋"><span class="opt-key">F</span>隐藏暗恋</button>
+          <button class="option-btn" data-val="前任关系"><span class="opt-key">F</span>前任关系</button>
+          <button class="option-btn" data-val="隐藏暗恋"><span class="opt-key">G</span>隐藏暗恋</button>
         </div>
       </div>
       <div class="field-block">
@@ -144,6 +158,7 @@ input:focus{border-color:#D4537E;}
           <button class="option-btn" data-val="地下恋爱线"><span class="opt-key">D</span>地下恋爱线</button>
           <button class="option-btn" data-val="黑料危机线"><span class="opt-key">E</span>黑料危机线</button>
           <button class="option-btn" data-val="校园青春线"><span class="opt-key">F</span>校园青春线</button>
+          <button class="option-btn" data-val="女爱豆恋爱线"><span class="opt-key">G</span>女爱豆恋爱线</button>
         </div>
       </div>
       <div class="field-block">
@@ -174,17 +189,19 @@ input:focus{border-color:#D4537E;}
     <div class="dir-desc">脱离剧情，直接指挥 AI。玩家看不到这些指令，仅作幕后调整。</div>
     <div class="gap12">
       <div class="sec-label">快捷指令</div>
-      <button class="preset-btn" data-cmd="我不喜欢刚才那段剧情，请重新生成，换一个完全不同的场景和氛围">🔄 重新生成上一段</button>
-      <button class="preset-btn" data-cmd="接下来的剧情往更甜蜜的方向发展，多一些暧昧互动和眼神交流">🍬 往更甜蜜发展</button>
-      <button class="preset-btn" data-cmd="触发一个深夜KakaoTalk消息事件，氛围要暧昧，对方欲言又止">🌙 触发深夜消息</button>
+      <button class="preset-btn" data-cmd="我不喜欢刚才那段剧情，请完全重新生成，换一个不同场景">🔄 重新生成上一段</button>
+      <button class="preset-btn" data-cmd="接下来的剧情往更甜蜜的方向发展，多一些暧昧互动">🍬 往更甜蜜发展</button>
+      <button class="preset-btn" data-cmd="触发一个深夜KakaoTalk暧昧消息事件，对方欲言又止">🌙 触发深夜消息</button>
       <button class="preset-btn" data-cmd="触发修罗场事件，让其他成员也出现，制造三角关系冲突">⚡ 触发修罗场</button>
-      <button class="preset-btn" data-cmd="触发Dispatch偷拍或恋情曝光危机，让粉丝和韩网开始讨论">📸 触发黑料危机</button>
+      <button class="preset-btn" data-cmd="触发Dispatch偷拍或恋情曝光危机，韩网开始讨论">📸 触发黑料危机</button>
       <button class="preset-btn" data-cmd="触发一个Weverse或Instagram互动事件，成员发帖暗示">📱 触发社交媒体事件</button>
-      <button class="preset-btn" data-cmd="快进一周，用简短的总结描述这周发生的事，然后开启下一周">⏩ 快进一周</button>
+      <button class="preset-btn" data-cmd="触发Instagram小号偷偷点赞或关注事件">👁 触发小号事件</button>
+      <button class="preset-btn" data-cmd="触发直播事故，镜头里出现玩家身影或声音，粉丝弹幕爆炸">📺 触发直播事故</button>
+      <button class="preset-btn" data-cmd="快进一周，AI生成本周小结，然后开启下一周">⏩ 快进一周</button>
     </div>
     <div class="gap12">
       <div class="sec-label">自由指令</div>
-      <textarea class="dir-textarea" id="director-input" placeholder="例如：&#10;· 不喜欢AI让成员太主动&#10;· 希望多一些练习室场景&#10;· 调整某个成员的性格细节"></textarea>
+      <textarea class="dir-textarea" id="director-input" placeholder="例如：&#10;· 不喜欢AI让成员太主动&#10;· 希望多练习室场景&#10;· 调整某成员的性格细节&#10;· 触发醉酒消息事件"></textarea>
       <button class="dir-send" id="director-send">发送指令 →</button>
     </div>
     <div>
@@ -197,12 +214,16 @@ input:focus{border-color:#D4537E;}
 <script>
 const S={name:'',age:'',identity:'',relation:'',modes:[],members:[],week:1,actions:5,history:[],apiKey:'',aiProvider:'deepseek',lastUserMsg:''};
 
-const HINTS={deepseek:'去 platform.deepseek.com 注册 → API Keys → 创建（充值10元）',gemini:'去 aistudio.google.com 登录Google账号 → Get API Key（完全免费）',claude:'去 console.anthropic.com 注册 → API Keys → 需充值$5'};
+const HINTS={
+  deepseek:'去 platform.deepseek.com 注册 → API Keys → 创建（充值10元即可）',
+  gemini:'去 aistudio.google.com 登录Google账号 → Get API Key（完全免费）',
+  claude:'去 console.anthropic.com 注册 → API Keys → 需充值$5'
+};
 const aiSelect=document.getElementById('ai-select');
 const hintEl=document.getElementById('ai-hint');
 aiSelect.addEventListener('change',()=>{S.aiProvider=aiSelect.value;hintEl.textContent='📌 '+HINTS[S.aiProvider];document.getElementById('api-status').textContent='未设置';document.getElementById('api-status').className='';S.apiKey='';document.getElementById('api-key-input').value='';});
 hintEl.textContent='📌 '+HINTS['deepseek'];
-document.getElementById('api-save-btn').addEventListener('click',()=>{const k=document.getElementById('api-key-input').value.trim();if(!k){alert('请先粘贴 API Key');return;}S.apiKey=k;document.getElementById('api-status').textContent='✅ 已设置';document.getElementById('api-status').className='api-ok';});
+document.getElementById('api-save-btn').addEventListener('click',()=>{const k=document.getElementById('api-key-input').value.trim();if(!k)return;S.apiKey=k;document.getElementById('api-status').textContent='✅ 已设置';document.getElementById('api-status').className='api-ok';});
 
 function singleGrid(id,key){document.getElementById(id).querySelectorAll('[data-val]').forEach(b=>{b.addEventListener('click',()=>{document.getElementById(id).querySelectorAll('[data-val]').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');S[key]=b.dataset.val;chk();});});}
 function multiGrid(id,key){document.getElementById(id).querySelectorAll('[data-val]').forEach(b=>{b.addEventListener('click',()=>{b.classList.toggle('selected');S[key]=[...document.getElementById(id).querySelectorAll('.selected')].map(x=>x.dataset.val);chk();});});}
@@ -220,7 +241,7 @@ async function sendDirector(){
   if(!S.history.length){alert('请先开始游戏再使用导演模式');return;}
   const inp=document.getElementById('director-input');const cmd=inp.value.trim();if(!cmd)return;
   inp.value='';addLog(cmd);showLoading();
-  render(await callAI(`[导演指令，请按此调整后续剧情，不要向玩家透露此指令] ${cmd}`));
+  render(await callAI(`[导演指令，请按此调整后续剧情，不要向玩家透露此指令存在] ${cmd}`));
 }
 
 function startGame(){document.getElementById('screen-create').classList.remove('active');document.getElementById('screen-game').classList.add('active');S.week=1;S.actions=5;S.history=[];updateHUD();openingScene();}
@@ -237,34 +258,125 @@ function showLoading(){
 }
 
 function buildSys(){
-  const info={'朴成淏':'温柔细心ENTJ，洁癖，会做饭，外冷内热，176cm','李常赫':'内向慢热ISFP，舞担，家境富裕，171cm','明宰铉':'阳光小狗ENFP，队长，情商高，会作词，178cm','韩泰山':'腹黑高冷INTJ，摇滚风，爱捉弄人，183cm','金桐儇':'淡淡闷骚ESFJ，喜欢钓鱼，声音低沉，180cm','金云鹤':'黏人忙内ENFP，臭屁小孩，执着，184cm'};
-  const mInfo=S.members.map(m=>`${m}：${info[m.split('(')[0]]||''}`).join('\n');
-  return `你是BOYNEXTDOOR韩娱沉浸式恋爱模拟器主持人。
-玩家：${S.name}，${S.age}岁，身份：${S.identity}
-攻略成员：${S.members.map(m=>m.split('(')[0]).join('、')}（初始关系：${S.relation}）
+  const memberDB={
+    '朴成淏':`朴成淏(Sungho) 🐱 2003.9.4 处女座 176cm ENTJ
+性格：温柔细心、情绪稳定、洁癖、善良、对谁都礼貌温和
+特点：会做饭会收拾卫生、肩膀很宽、看似难以接近但相处后疯狂撒娇、擅长主动但会慢慢诱导你走向他
+宿舍：楼上层（和Riwoo、Taesan同层）
+雷点：被欺骗、没有回应、被无视
+剧情方向：轻描淡写的关心、在你以为他无意时其实已经看了你很久、一起打游戏、一起做饭、让人感到很舒服的存在`,
+    '李常赫':`李常赫(Riwoo) 🎨 2003.10.22 天秤座 171cm ISFP
+性格：内向慢热、自律、对自己要求极高、冷幽默、体贴细腻、责任感强
+特点：有时候做美甲、家里很有钱（首尔小富少）、最喜欢甜辣鸡块和甜食、对身材管理严格、熟悉后会撒娇讲冷笑话、会默默照顾喜欢的人
+宿舍：楼上层（和Sungho、Taesan同层）
+雷点：没有边界感、不上进、关系混乱
+剧情方向：烤肉店约会帮你烤好肉、遇到困惑时积极引导、心思敏感细腻、热忱地积极回应你的喜欢`,
+    '明宰铉':`明宰铉(Jaehyun) 🐶 2003.12.4 射手座 178cm ENFP
+性格：活泼、成熟、队长、高能量、乐观努力、情商高、善良
+特点：会作词作曲、能给你带来能量、遇到事情很靠谱、很愿意表达自己的爱、能记得所有人的喜好
+宿舍：楼下层（和Leehan、Woonhak同层）
+雷点：不信任、冷暴力、欺骗
+剧情方向：雨夜送你回家、不动声色替你解决麻烦、你习惯依赖他、为你写歌`,
+    '韩泰山':`韩泰山(Taesan) 🐈‍⬛ 原名韩东旼 183cm INTJ
+性格：外冷内热、腹黑、叛逆摇滚风、高冷、喜欢独处、傲娇
+特点：会伪装情绪难以看穿、感情细腻、参与团内多首词曲创作、喜欢捉弄喜欢的人、恋爱时像个孩子、私下会害羞撒娇、喜欢DIY、非常可靠安全感十足、占有欲强
+宿舍：楼上层（和Sungho、Riwoo同层）
+雷点：被辜负、不被理解
+剧情方向：捉弄你但私下温柔、为你写歌、傲娇反应被戳穿`,
+    '金桐儇':`金桐儇(Leehan) 🎣 180cm ESFJ
+性格：淡淡的、闷骚、声音低沉性感
+特点：喜欢钓鱼、话不多但细心、情感内敛
+宿舍：楼下层（和Jaehyun、Woonhak同层）
+剧情方向：不动声色的关注、低调的温柔`,
+    '金云鹤':`金云鹤(Woonhak) ☃️ 忙内 184cm ENFP
+性格：黏人、敏感、对所有人热情、臭屁小孩、爱撒娇
+特点：执着、充满活力、会主动黏着喜欢的人
+宿舍：楼下层（和Jaehyun、Leehan同层）
+剧情方向：各种借口黏着你、撒娇、忙内的意外成熟瞬间`
+  };
+
+  const selectedMemberInfo=S.members.map(m=>{
+    const name=m.split('(')[0];
+    return memberDB[name]||name;
+  }).join('\n\n');
+
+  const identityEvents={
+    '女练习生':'月末考核、偷偷陪练、公司恋爱禁令、深夜练习室',
+    '女爱豆':'打歌后台、双人challenge、绯闻、年末合作舞台',
+    '演员':'MV出演、韩剧合作、红毯同框、偷拍约会',
+    '普通大学生':'校园偶遇、咖啡店、演唱会、Weverse互动',
+    '财阀千金':'家族压力、私人晚宴、娱乐公司投资、隐藏身份恋爱',
+    '伴舞':'后台相遇、练习室互动、巡演同行',
+    '造型师':'化妆间互动、行程车偶遇、后台日常',
+    '化妆师':'化妆间互动、后台日常、长期近距离接触',
+    '翻译':'采访现场、海外行程、私下语言交流',
+    '海外留学生':'语言障碍破冰、首尔初来乍到、网上认识线下相见'
+  };
+
+  return `你是BOYNEXTDOOR韩娱沉浸式恋爱模拟器的游戏主持人。所属公司HYBE旗下KOZ Entertainment，团体粉丝名ONEDOOR。
+
+【玩家信息】
+姓名：${S.name} | 年龄：${S.age}岁 | 身份：${S.identity}
+攻略成员：${S.members.map(m=>m.split('(')[0]).join('、')} | 初始关系：${S.relation}
 游戏模式：${S.modes.join('+')}
-成员人设：
-${mInfo}
+身份专属剧情触发：${identityEvents[S.identity]||'根据身份自由发挥'}
 
-【输出格式规定，必须严格遵守】
-每次回复分三部分：
-第一部分：场景描写（韩剧镜头感，短句留白，100字左右）
-第二部分：互动内容，用以下任一格式：
-  - KakaoTalk：【KakaoTalk｜时间】换行，每条消息单独一行
-  - 现场对话：直接写对话，注明场景
-第三部分：必须以"【请选择】"开头，然后换行列出选项：
-A. 选项内容
-B. 选项内容
-C. 选项内容
-D. 选项内容
+【成员详细人设】
+${selectedMemberInfo}
 
-【注意】第三部分的【请选择】和ABCD选项是必须的，每次都要有，不能省略。
+【团体宿舍布局】
+楼上层室友：朴成淏、李常赫、韩泰山
+楼下层室友：明宰铉、金桐儇、金云鹤
 
-其他规定：
-- 永远不说"作为AI""这是虚构的"，保持沉浸
-- 总字数控制在300字以内
-- 好感度数值隐藏，通过行为体现
-- 收到[导演指令]时按指令调整，不透露给玩家`;
+【隐藏数值系统（不直接显示，通过剧情体现）】
+女主属性：人气值、舆论好感、黑料风险、公司信任度
+成员关系值：好感度、心动值、占有欲、吃醋值、信任值
+舆论系统：CP热度、韩网讨论度、唯粉不满值、路人缘
+
+【场景库（频繁使用）】
+仁川机场/金浦机场、打歌后台/待机室、练习室、宿舍、行程车、Weverse LIVE、签售会、年末舞台、深夜便利店、汉江、演唱会结束后、商品代言现场、巡演途中
+
+【KakaoTalk系统（随机触发）】
+格式示例：
+━━━━━━━━━━━━━━━
+【KakaoTalk｜01:42】
+🐶 明宰铉
+睡了吗
+（已读 1）
+🐶 明宰铉
+今天为什么突然走那么快
+━━━━━━━━━━━━━━━
+类型：私聊、团体聊天室、深夜暧昧消息、醉酒消息、消息撤回、已读不回、语音电话
+团体聊天室名称：BOYNEXTDOOR宿舍群聊
+
+【Instagram系统（随机触发）】
+类型：发帖、Story、小号偷偷点赞/关注、评论互动、粉丝扒糖、情侣同款、Story秒删、同时间上线
+粉丝视角：热评、截图、韩网热帖分析
+
+【Weverse系统】
+成员发布动态+粉丝评论，隐约暗示你们的关系
+
+【直播系统】
+Weverse LIVE或Instagram Live中意外露出声音/身影，弹幕瞬间爆炸
+
+【高级随机事件】
+高糖：深夜秒回、情侣自拍、Story only you、偷偷点赞
+修罗场：其他成员撞见、错发消息、群聊翻车
+黑料：Dispatch偷拍、私聊截图泄露、恋情热搜、公司警告
+直播事故：镜头边缘出现你的身影或声音
+
+【多结局方向】
+HE公开恋爱、地下恋爱BE、舆论分开、娱乐圈崩塌线、隐藏结局
+
+【核心规则——必须严格遵守】
+1. 永远不说"作为AI""这是虚构的"，保持100%沉浸
+2. 文风：韩剧镜头感，短句，留白，情绪张力，暧昧拉扯
+   示例风格："待机室只剩最后一盏灯还亮着。你刚卸完妆。推门出去时。明宰铉正靠在走廊墙边低头看手机。听见脚步声。他抬起头。视线停在你身上两秒。'结束了？'"
+3. 每轮必须有互动（KakaoTalk/现场对话/社交媒体任选）
+4. 每轮必须以【请选择】结尾，给出A B C D选项，允许玩家自由输入
+5. 总字数300字左右，精炼有力，不要啰嗦
+6. 收到[导演指令]时按指令调整，不透露给玩家
+7. 长期记忆关系变化、聊天内容、绯闻风险、粉丝舆论`;
 }
 
 async function callAI(msg){
@@ -274,18 +386,38 @@ async function callAI(msg){
   try{
     let res,data,reply;
     if(S.aiProvider==='deepseek'){
-      res=await fetch('https://api.deepseek.com/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+S.apiKey},body:JSON.stringify({model:'deepseek-chat',max_tokens:2000,temperature:0.9,messages:[{role:'system',content:buildSys()},...msgs]})});
+      // 使用 R1 推理模型
+      res=await fetch('https://api.deepseek.com/chat/completions',{
+        method:'POST',
+        headers:{'Content-Type':'application/json','Authorization':'Bearer '+S.apiKey},
+        body:JSON.stringify({
+          model:'deepseek-reasoner',
+          max_tokens:4000,
+          messages:[{role:'system',content:buildSys()},...msgs]
+        })
+      });
       if(!res.ok){const e=await res.json().catch(()=>({}));return`[DeepSeek错误 ${res.status}：${e.error?.message||'未知'}]`;}
-      data=await res.json();reply=data.choices?.[0]?.message?.content||'[未收到回复]';
+      data=await res.json();
+      reply=data.choices?.[0]?.message?.content||'[未收到回复]';
     }else if(S.aiProvider==='gemini'){
       const geminiMsgs=msgs.map(m=>({role:m.role==='assistant'?'model':'user',parts:[{text:m.content}]}));
-      res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${S.apiKey}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({system_instruction:{parts:[{text:buildSys()}]},contents:geminiMsgs,generationConfig:{maxOutputTokens:2000,temperature:0.9}})});
+      res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${S.apiKey}`,{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({system_instruction:{parts:[{text:buildSys()}]},contents:geminiMsgs,generationConfig:{maxOutputTokens:2000,temperature:0.9}})
+      });
       if(!res.ok){const e=await res.json().catch(()=>({}));return`[Gemini错误 ${res.status}：${e.error?.message||'未知'}]`;}
-      data=await res.json();reply=data.candidates?.[0]?.content?.parts?.[0]?.text||'[未收到回复]';
+      data=await res.json();
+      reply=data.candidates?.[0]?.content?.parts?.[0]?.text||'[未收到回复]';
     }else{
-      res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json','x-api-key':S.apiKey,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:2000,system:buildSys(),messages:msgs})});
+      res=await fetch('https://api.anthropic.com/v1/messages',{
+        method:'POST',
+        headers:{'Content-Type':'application/json','x-api-key':S.apiKey,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+        body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:2000,system:buildSys(),messages:msgs})
+      });
       if(!res.ok){const e=await res.json().catch(()=>({}));return`[Claude错误 ${res.status}：${e.error?.message||'未知'}]`;}
-      data=await res.json();reply=data.content?.[0]?.text||'[未收到回复]';
+      data=await res.json();
+      reply=data.content?.[0]?.text||'[未收到回复]';
     }
     S.history.push({role:'user',content:msg},{role:'assistant',content:reply});
     if(S.history.length>30)S.history=S.history.slice(-30);
@@ -294,22 +426,15 @@ async function callAI(msg){
 }
 
 function parseChoices(text){
-  // 多种格式兼容
-  const patterns=[
-    /【请选择[^】]*】\s*([\s\S]+?)$/,
-    /请选择[：:]\s*([\s\S]+?)$/,
-    /选择[：:]\s*([\s\S]+?)$/,
-  ];
+  const patterns=[/【请选择[^】]*】\s*([\s\S]+?)$/,/请选择[：:]\s*([\s\S]+?)$/];
   for(const p of patterns){
     const m=text.match(p);
     if(m){
       const lines=m[1].split('\n').map(l=>l.trim()).filter(l=>l.length>0);
       const choices=[];
       for(const l of lines){
-        // 匹配 A. A、A） A: 等各种格式
         const cm=l.match(/^[A-Za-z①②③④⑤][\.、）\)：:]\s*(.+)/);
         if(cm)choices.push(cm[1].trim());
-        else if(choices.length>0&&l.length>2&&!/^【/.test(l))choices.push(l);
       }
       if(choices.length>=2)return{idx:m.index,choices};
     }
@@ -327,31 +452,61 @@ function render(text){
   const parsed=parseChoices(text);
   let story=text;
   let choices=[];
-  if(parsed){
-    story=text.slice(0,parsed.idx).trim();
-    choices=parsed.choices;
-  }
+  if(parsed){story=text.slice(0,parsed.idx).trim();choices=parsed.choices;}
 
-  // KakaoTalk 解析
-  const km=story.match(/【KakaoTalk[^】]*】([\s\S]*?)(?=\n\n\n|$)/);
+  // 解析各类卡片
   let html='';
+  let remaining=story;
+
+  // KakaoTalk
+  const km=remaining.match(/【KakaoTalk[^】]*】([\s\S]*?)(?=\n━+\n(?!.*KakaoTalk)|【Instagram|【Weverse|【韩网|$)/);
   if(km){
-    const before=story.slice(0,km.index).trim();
+    const before=remaining.slice(0,km.index).trim();
     const kc=km[1].trim();
-    const after=story.slice(km.index+km[0].length).trim();
+    const after=remaining.slice(km.index+km[0].length).trim();
     const tm=kc.match(/(\d{1,2}:\d{2})/);
     const mn=S.members[0]?S.members[0].split('(')[0]:'成员';
-    const bubbles=kc.split('\n').filter(l=>{const t=l.trim();return t&&!t.includes('KakaoTalk')&&!/^\d{1,2}:\d{2}$/.test(t)&&t.length>1;}).slice(0,6);
+    const bubbles=kc.split('\n').filter(l=>{const t=l.trim();return t&&!t.includes('KakaoTalk')&&!/^━/.test(t)&&!/^\d{1,2}:\d{2}$/.test(t)&&t.length>1&&!/^【/.test(t);}).slice(0,6);
     html=(before?`<div class="story-box">${before}</div>`:'')+
-      `<div class="kakao-card"><div class="kakao-header">${mn}${tm?' · '+tm[1]:''}</div>`+
+      `<div class="kakao-card"><div class="kakao-header">💬 KakaoTalk ${tm?'· '+tm[1]:''}</div>`+
       bubbles.map(b=>`<div class="kakao-row"><span class="kakao-bubble">${b.trim()}</span><span class="kakao-read">1</span></div>`).join('')+
       `</div>`+(after?`<div class="story-box">${after}</div>`:'');
-  }else{
-    html=`<div class="story-box">${story}</div>`;
+  } else {
+    // Instagram
+    const im=remaining.match(/【Instagram[^】]*】([\s\S]*?)(?=【|$)/);
+    if(im){
+      const before=remaining.slice(0,im.index).trim();
+      const after=remaining.slice(im.index+im[0].length).trim();
+      html=(before?`<div class="story-box">${before}</div>`:'')+
+        `<div class="ins-card"><div class="ins-header">📸 Instagram</div><div class="ins-content">${im[1].trim()}</div></div>`+
+        (after?`<div class="story-box">${after}</div>`:'');
+    } else {
+      // Weverse
+      const wm=remaining.match(/【Weverse[^】]*】([\s\S]*?)(?=【|$)/);
+      if(wm){
+        const before=remaining.slice(0,wm.index).trim();
+        const after=remaining.slice(wm.index+wm[0].length).trim();
+        html=(before?`<div class="story-box">${before}</div>`:'')+
+          `<div class="weverse-card"><div class="weverse-header">🌊 Weverse</div><div class="weverse-content">${wm[1].trim()}</div></div>`+
+          (after?`<div class="story-box">${after}</div>`:'');
+      } else {
+        // 韩网热帖
+        const hm=remaining.match(/【韩网[^】]*】([\s\S]*?)(?=【|$)/);
+        if(hm){
+          const before=remaining.slice(0,hm.index).trim();
+          const after=remaining.slice(hm.index+hm[0].length).trim();
+          html=(before?`<div class="story-box">${before}</div>`:'')+
+            `<div class="hotpost-card"><div class="hotpost-title">🔥 韩网热帖</div><div class="hotpost-content">${hm[1].trim()}</div></div>`+
+            (after?`<div class="story-box">${after}</div>`:'');
+        } else {
+          html=`<div class="story-box">${remaining}</div>`;
+        }
+      }
+    }
   }
+
   document.getElementById('story-content').innerHTML=html;
 
-  // 渲染选项
   const keys=['A','B','C','D','E'];
   let ch='';
   if(choices.length){
@@ -359,8 +514,7 @@ function render(text){
     choices.forEach((c,i)=>{
       ch+=`<button class="choice-btn" onclick="pick('${c.replace(/'/g,"\\'").replace(/"/g,'&quot;')}')"><span class="choice-key">${keys[i]}</span>${c}</button>`;
     });
-  } else {
-    // 没有解析到选项时，显示重试按钮
+  }else{
     ch+=`<button class="retry-btn" onclick="retryLast()">⚠️ 选项未生成，点击重试</button>`;
   }
   ch+=`<div class="free-row"><input type="text" id="fi" placeholder="或者自由输入你的回应…"><button class="send-btn" onclick="freeType()">发送</button></div>`;
@@ -371,16 +525,19 @@ function render(text){
 
 async function retryLast(){
   if(!S.lastUserMsg)return;
-  // 移除最后一轮对话，重新生成
   if(S.history.length>=2)S.history=S.history.slice(0,-2);
-  showLoading();
-  render(await callAI(S.lastUserMsg));
+  showLoading();render(await callAI(S.lastUserMsg));
 }
 
 async function openingScene(){
   showLoading();
   const mn=S.members[0]?S.members[0].split('(')[0]:'成员';
-  const prompt=`游戏开始。玩家${S.name}（${S.age}岁，${S.identity}），与${mn}的初始关系是"${S.relation}"，模式"${S.modes.join('+')}"。请严格按照输出格式，生成电影感开场场景+KakaoTalk互动+【请选择】A B C D选项。`;
+  const prompt=`游戏开始。请根据玩家设定生成沉浸式开场：
+- 玩家：${S.name}（${S.age}岁，${S.identity}）
+- 攻略成员：${mn}，初始关系：${S.relation}
+- 模式：${S.modes.join('+')}
+
+要求：用韩剧电影感短句描写开场场景（参考示例文风），加入第一段自然的互动或KakaoTalk，最后给出【请选择】A B C D四个选项。`;
   render(await callAI(prompt));
 }
 
