@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BOYNEXTDOOR 嫂嫂模拟器</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:-apple-system,'Apple SD Gothic Neo','Noto Sans KR','PingFang SC',sans-serif;background:#fafafa;color:#1a1a1a;}
+#root{display:flex;max-width:900px;margin:0 auto;min-height:100vh;background:white;box-shadow:0 0 40px rgba(0,0,0,0.08);}
+#api-bar{position:fixed;top:0;left:0;right:0;z-index:100;background:#fff3f8;border-bottom:1px solid #f4b8cc;padding:8px 16px;display:flex;align-items:center;gap:8px;font-size:13px;flex-wrap:wrap;}
+#api-bar label{color:#993356;font-weight:600;white-space:nowrap;}
+#ai-select{border:1px solid #f4b8cc;border-radius:8px;padding:5px 10px;font-size:13px;background:white;color:#1a1a1a;cursor:pointer;}
+#api-key-input{flex:1;min-width:180px;border:1px solid #f4b8cc;border-radius:8px;padding:5px 10px;font-size:13px;font-family:monospace;color:#1a1a1a;background:white;max-width:400px;}
+#api-key-input:focus{outline:none;border-color:#D4537E;}
+#api-save-btn{background:#D4537E;color:white;border:none;border-radius:8px;padding:5px 14px;font-size:13px;cursor:pointer;white-space:nowrap;font-weight:500;}
+#api-save-btn:hover{background:#c0426d;}
+#api-status{font-size:12px;color:#bbb;white-space:nowrap;}
+.api-ok{color:#2d9e6b!important;font-weight:500;}
+#ai-hint{font-size:11px;color:#aaa;width:100%;padding-top:2px;}
+#game-panel{flex:1;min-width:0;padding:20px;padding-top:80px;}
+#director-panel{width:250px;flex-shrink:0;padding:20px;padding-top:80px;border-left:1px solid #f0f0f0;background:#fafafa;}
+.screen{display:none;}.screen.active{display:block;}
+.top-bar{text-align:center;padding:8px 0 2px;font-size:11px;color:#aaa;letter-spacing:2px;}
+.game-title{text-align:center;font-size:22px;font-weight:600;color:#1a1a1a;margin-bottom:2px;}
+.game-sub{text-align:center;font-size:13px;color:#888;margin-bottom:20px;}
+hr{border:none;border-top:1px solid #f0f0f0;margin:12px 0;}
+.field-label{font-size:11px;color:#888;letter-spacing:1px;margin-bottom:6px;}
+.field-block{margin-bottom:14px;}
+input[type=text],input[type=number]{width:100%;border:1px solid #e8e8e8;border-radius:8px;padding:9px 12px;font-size:14px;background:white;color:#1a1a1a;outline:none;transition:border-color 0.15s;}
+input:focus{border-color:#D4537E;}
+.option-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+.option-btn{border:1px solid #e8e8e8;border-radius:8px;padding:8px;font-size:12px;background:white;color:#1a1a1a;cursor:pointer;text-align:left;transition:all 0.15s;line-height:1.4;}
+.option-btn:hover{background:#fdf0f4;border-color:#f4b8cc;}
+.option-btn.selected{border-color:#D4537E;background:#fff0f5;color:#72243E;}
+.opt-key{font-size:10px;color:#bbb;display:block;margin-bottom:1px;}
+.option-btn.selected .opt-key{color:#D4537E;}
+.member-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;}
+.member-card{border:1px solid #e8e8e8;border-radius:8px;padding:8px 4px;text-align:center;cursor:pointer;transition:all 0.15s;background:white;}
+.member-card:hover{background:#fdf0f4;border-color:#f4b8cc;}
+.member-card.selected{border-color:#D4537E;background:#fff0f5;}
+.m-emoji{font-size:22px;margin-bottom:3px;}
+.m-name{font-size:11px;font-weight:600;color:#1a1a1a;}
+.m-en{font-size:10px;color:#aaa;}
+.member-card.selected .m-name{color:#72243E;}
+.start-btn{width:100%;background:#D4537E;color:white;border:none;border-radius:10px;padding:13px;font-size:15px;font-weight:600;cursor:pointer;margin-top:16px;transition:opacity 0.15s;}
+.start-btn:hover{opacity:0.9;}
+.start-btn:disabled{opacity:0.35;cursor:not-allowed;}
+.back-btn{font-size:12px;color:#aaa;background:none;border:none;cursor:pointer;padding:0;margin-bottom:12px;}
+.back-btn:hover{color:#D4537E;}
+.status-bar{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap;}
+.status-pill{background:#f7f7f7;border:1px solid #efefef;border-radius:20px;padding:3px 10px;font-size:11px;color:#888;}
+.status-pill span{color:#D4537E;font-weight:600;}
+.week-badge{background:#fff0f5;color:#993356;border-radius:20px;padding:3px 12px;font-size:11px;font-weight:500;display:inline-block;margin-bottom:12px;border:1px solid #f4b8cc;}
+.story-box{background:#f9f9f9;border-radius:12px;padding:18px;font-size:14px;line-height:2;color:#1a1a1a;margin-bottom:12px;min-height:80px;white-space:pre-wrap;border:1px solid #f0f0f0;}
+.kakao-card{background:#FEE500;border-radius:14px;padding:14px 16px;margin-bottom:12px;border:1px solid #e8d000;}
+.kakao-header{font-size:11px;color:#5a4a00;margin-bottom:10px;font-weight:500;}
+.kakao-bubble{background:white;border-radius:14px 14px 14px 4px;padding:9px 13px;font-size:13px;color:#1a1a1a;margin-bottom:6px;display:inline-block;max-width:88%;line-height:1.6;}
+.kakao-row{margin-bottom:4px;}
+.kakao-read{font-size:9px;color:#8a7200;margin-left:4px;vertical-align:bottom;}
+.choices-label{font-size:11px;color:#aaa;letter-spacing:1px;margin-bottom:8px;}
+.choice-btn{width:100%;border:1px solid #e8e8e8;border-radius:10px;padding:10px 12px;font-size:13px;background:white;color:#1a1a1a;cursor:pointer;text-align:left;margin-bottom:6px;transition:all 0.15s;display:flex;align-items:center;gap:8px;}
+.choice-btn:hover{background:#fff0f5;border-color:#D4537E;}
+.choice-btn:disabled{opacity:0.5;cursor:not-allowed;}
+.choice-key{width:22px;height:22px;border-radius:50%;background:#fff0f5;color:#D4537E;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0;border:1px solid #f4b8cc;}
+.free-row{display:flex;gap:6px;margin-top:8px;}
+.free-row input{flex:1;font-size:13px;}
+.send-btn{background:#D4537E;color:white;border:none;border-radius:8px;padding:0 14px;font-size:13px;cursor:pointer;white-space:nowrap;font-weight:500;}
+.send-btn:hover{background:#c0426d;}
+.loading-box{display:flex;align-items:center;gap:8px;padding:20px;color:#ccc;font-size:13px;}
+.dot{width:6px;height:6px;border-radius:50%;background:#D4537E;animation:bonce 1.2s infinite;opacity:0.6;}
+.dot:nth-child(2){animation-delay:0.2s;}.dot:nth-child(3){animation-delay:0.4s;}
+@keyframes bonce{0%,80%,100%{transform:translateY(0);}40%{transform:translateY(-6px);opacity:1;}}
+.retry-btn{background:#f7f7f7;border:1px solid #e8e8e8;border-radius:8px;padding:8px 16px;font-size:13px;color:#888;cursor:pointer;margin-top:8px;}
+.retry-btn:hover{background:#fff0f5;border-color:#D4537E;color:#D4537E;}
+.dir-title{font-size:13px;font-weight:600;color:#1a1a1a;padding-bottom:10px;border-bottom:1px solid #f0f0f0;margin-bottom:12px;}
+.dir-desc{font-size:11px;color:#aaa;line-height:1.7;margin-bottom:14px;}
+.sec-label{font-size:11px;color:#888;font-weight:500;margin-bottom:6px;}
+.preset-btn{width:100%;border:1px solid #e8e8e8;border-radius:8px;padding:8px 10px;font-size:12px;background:white;color:#555;cursor:pointer;text-align:left;margin-bottom:5px;transition:all 0.15s;line-height:1.4;}
+.preset-btn:hover{background:#fff0f5;border-color:#D4537E;color:#72243E;}
+.dir-textarea{width:100%;border:1px solid #e8e8e8;border-radius:8px;padding:9px 10px;font-size:12px;background:white;color:#1a1a1a;outline:none;resize:none;min-height:90px;line-height:1.6;font-family:inherit;margin-bottom:8px;}
+.dir-textarea:focus{border-color:#D4537E;}
+.dir-send{width:100%;background:#f7f7f7;color:#555;border:1px solid #e8e8e8;border-radius:8px;padding:9px;font-size:12px;cursor:pointer;transition:all 0.15s;font-weight:500;}
+.dir-send:hover{background:#fff0f5;border-color:#D4537E;color:#72243E;}
+.dir-log{font-size:11px;color:#bbb;background:#f9f9f9;border-radius:8px;padding:8px 10px;min-height:50px;line-height:1.8;border:1px solid #f0f0f0;margin-top:6px;}
+.log-entry{color:#aaa;padding:2px 0;border-bottom:1px solid #f0f0f0;}
+.log-entry:last-child{border-bottom:none;}
+.gap12{margin-bottom:12px;}
+</style>
+</head>
+<body>
+<div id="api-bar">
+  <label>AI引擎：</label>
+  <select id="ai-select">
+    <option value="deepseek">🤖 DeepSeek（推荐·国内可用）</option>
+    <option value="gemini">✨ Gemini（免费·需Google账号）</option>
+    <option value="claude">🌟 Claude（效果最佳·需境外卡）</option>
+  </select>
+  <input type="password" id="api-key-input" placeholder="粘贴 API Key…">
+  <button id="api-save-btn">保存</button>
+  <span id="api-status">未设置</span>
+  <span id="ai-hint"></span>
+</div>
+
+<div id="root">
+  <div id="game-panel">
+    <div id="screen-create" class="screen active">
+      <div class="top-bar">BOYNEXTDOOR</div>
+      <div class="game-title">嫂嫂模拟器</div>
+      <div class="game-sub">创建你的角色，进入韩娱世界</div>
+      <hr>
+      <div class="field-block"><div class="field-label">姓名</div><input type="text" id="input-name" placeholder="输入你的名字" maxlength="20"></div>
+      <div class="field-block"><div class="field-label">年龄</div><input type="number" id="input-age" placeholder="例如：22" min="16" max="35"></div>
+      <div class="field-block">
+        <div class="field-label">身份</div>
+        <div class="option-grid" id="identity-grid">
+          <button class="option-btn" data-val="女练习生"><span class="opt-key">A</span>女练习生</button>
+          <button class="option-btn" data-val="女爱豆"><span class="opt-key">B</span>女爱豆</button>
+          <button class="option-btn" data-val="演员"><span class="opt-key">C</span>演员</button>
+          <button class="option-btn" data-val="化妆师"><span class="opt-key">D</span>化妆师</button>
+          <button class="option-btn" data-val="普通大学生"><span class="opt-key">E</span>普通大学生</button>
+          <button class="option-btn" data-val="财阀千金"><span class="opt-key">F</span>财阀千金</button>
+          <button class="option-btn" data-val="海外留学生"><span class="opt-key">G</span>海外留学生</button>
+          <button class="option-btn" data-val="造型师"><span class="opt-key">H</span>造型师</button>
+        </div>
+      </div>
+      <div class="field-block">
+        <div class="field-label">初始关系</div>
+        <div class="option-grid" id="relation-grid">
+          <button class="option-btn" data-val="完全陌生"><span class="opt-key">A</span>完全陌生</button>
+          <button class="option-btn" data-val="公司前后辈"><span class="opt-key">B</span>公司前后辈</button>
+          <button class="option-btn" data-val="青梅竹马"><span class="opt-key">C</span>青梅竹马</button>
+          <button class="option-btn" data-val="节目认识"><span class="opt-key">D</span>节目认识</button>
+          <button class="option-btn" data-val="网上认识"><span class="opt-key">E</span>网上认识</button>
+          <button class="option-btn" data-val="隐藏暗恋"><span class="opt-key">F</span>隐藏暗恋</button>
+        </div>
+      </div>
+      <div class="field-block">
+        <div class="field-label">游戏模式（可多选）</div>
+        <div class="option-grid" id="mode-grid">
+          <button class="option-btn" data-val="甜蜜恋爱线"><span class="opt-key">A</span>甜蜜恋爱线</button>
+          <button class="option-btn" data-val="娱乐圈现实线"><span class="opt-key">B</span>娱乐圈现实线</button>
+          <button class="option-btn" data-val="修罗场模式"><span class="opt-key">C</span>修罗场模式</button>
+          <button class="option-btn" data-val="地下恋爱线"><span class="opt-key">D</span>地下恋爱线</button>
+          <button class="option-btn" data-val="黑料危机线"><span class="opt-key">E</span>黑料危机线</button>
+          <button class="option-btn" data-val="校园青春线"><span class="opt-key">F</span>校园青春线</button>
+        </div>
+      </div>
+      <div class="field-block">
+        <div class="field-label">可攻略成员（可多选）</div>
+        <div class="member-grid" id="member-grid">
+          <div class="member-card" data-val="朴成淏(Sungho)"><div class="m-emoji">🐱</div><div class="m-name">朴成淏</div><div class="m-en">Sungho</div></div>
+          <div class="member-card" data-val="李常赫(Riwoo)"><div class="m-emoji">🎨</div><div class="m-name">李常赫</div><div class="m-en">Riwoo</div></div>
+          <div class="member-card" data-val="明宰铉(Jaehyun)"><div class="m-emoji">🐶</div><div class="m-name">明宰铉</div><div class="m-en">Jaehyun</div></div>
+          <div class="member-card" data-val="韩泰山(Taesan)"><div class="m-emoji">🐈‍⬛</div><div class="m-name">韩泰山</div><div class="m-en">Taesan</div></div>
+          <div class="member-card" data-val="金桐儇(Leehan)"><div class="m-emoji">🎣</div><div class="m-name">金桐儇</div><div class="m-en">Leehan</div></div>
+          <div class="member-card" data-val="金云鹤(Woonhak)"><div class="m-emoji">☃️</div><div class="m-name">金云鹤</div><div class="m-en">Woonhak</div></div>
+        </div>
+      </div>
+      <button class="start-btn" id="start-btn" disabled>开始你的故事 →</button>
+    </div>
+
+    <div id="screen-game" class="screen">
+      <button class="back-btn" id="back-btn">← 重新创建角色</button>
+      <div class="status-bar" id="status-bar"></div>
+      <div class="week-badge" id="week-badge"></div>
+      <div id="story-content"></div>
+      <div id="choices-area"></div>
+    </div>
+  </div>
+
+  <div id="director-panel">
+    <div class="dir-title">🎬 导演模式</div>
+    <div class="dir-desc">脱离剧情，直接指挥 AI。玩家看不到这些指令，仅作幕后调整。</div>
+    <div class="gap12">
+      <div class="sec-label">快捷指令</div>
+      <button class="preset-btn" data-cmd="我不喜欢刚才那段剧情，请重新生成，换一个完全不同的场景和氛围">🔄 重新生成上一段</button>
+      <button class="preset-btn" data-cmd="接下来的剧情往更甜蜜的方向发展，多一些暧昧互动和眼神交流">🍬 往更甜蜜发展</button>
+      <button class="preset-btn" data-cmd="触发一个深夜KakaoTalk消息事件，氛围要暧昧，对方欲言又止">🌙 触发深夜消息</button>
+      <button class="preset-btn" data-cmd="触发修罗场事件，让其他成员也出现，制造三角关系冲突">⚡ 触发修罗场</button>
+      <button class="preset-btn" data-cmd="触发Dispatch偷拍或恋情曝光危机，让粉丝和韩网开始讨论">📸 触发黑料危机</button>
+      <button class="preset-btn" data-cmd="触发一个Weverse或Instagram互动事件，成员发帖暗示">📱 触发社交媒体事件</button>
+      <button class="preset-btn" data-cmd="快进一周，用简短的总结描述这周发生的事，然后开启下一周">⏩ 快进一周</button>
+    </div>
+    <div class="gap12">
+      <div class="sec-label">自由指令</div>
+      <textarea class="dir-textarea" id="director-input" placeholder="例如：&#10;· 不喜欢AI让成员太主动&#10;· 希望多一些练习室场景&#10;· 调整某个成员的性格细节"></textarea>
+      <button class="dir-send" id="director-send">发送指令 →</button>
+    </div>
+    <div>
+      <div class="sec-label">指令日志</div>
+      <div class="dir-log" id="director-log">游戏开始后显示你的指令记录。</div>
+    </div>
+  </div>
+</div>
+
+<script>
+const S={name:'',age:'',identity:'',relation:'',modes:[],members:[],week:1,actions:5,history:[],apiKey:'',aiProvider:'deepseek',lastUserMsg:''};
+
+const HINTS={deepseek:'去 platform.deepseek.com 注册 → API Keys → 创建（充值10元）',gemini:'去 aistudio.google.com 登录Google账号 → Get API Key（完全免费）',claude:'去 console.anthropic.com 注册 → API Keys → 需充值$5'};
+const aiSelect=document.getElementById('ai-select');
+const hintEl=document.getElementById('ai-hint');
+aiSelect.addEventListener('change',()=>{S.aiProvider=aiSelect.value;hintEl.textContent='📌 '+HINTS[S.aiProvider];document.getElementById('api-status').textContent='未设置';document.getElementById('api-status').className='';S.apiKey='';document.getElementById('api-key-input').value='';});
+hintEl.textContent='📌 '+HINTS['deepseek'];
+document.getElementById('api-save-btn').addEventListener('click',()=>{const k=document.getElementById('api-key-input').value.trim();if(!k){alert('请先粘贴 API Key');return;}S.apiKey=k;document.getElementById('api-status').textContent='✅ 已设置';document.getElementById('api-status').className='api-ok';});
+
+function singleGrid(id,key){document.getElementById(id).querySelectorAll('[data-val]').forEach(b=>{b.addEventListener('click',()=>{document.getElementById(id).querySelectorAll('[data-val]').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');S[key]=b.dataset.val;chk();});});}
+function multiGrid(id,key){document.getElementById(id).querySelectorAll('[data-val]').forEach(b=>{b.addEventListener('click',()=>{b.classList.toggle('selected');S[key]=[...document.getElementById(id).querySelectorAll('.selected')].map(x=>x.dataset.val);chk();});});}
+singleGrid('identity-grid','identity');singleGrid('relation-grid','relation');multiGrid('mode-grid','modes');multiGrid('member-grid','members');
+['input-name','input-age'].forEach(id=>document.getElementById(id).addEventListener('input',chk));
+function chk(){S.name=document.getElementById('input-name').value.trim();S.age=document.getElementById('input-age').value.trim();document.getElementById('start-btn').disabled=!(S.name&&S.age&&S.identity&&S.relation&&S.modes.length&&S.members.length);}
+document.getElementById('start-btn').addEventListener('click',startGame);
+document.getElementById('back-btn').addEventListener('click',()=>{document.getElementById('screen-game').classList.remove('active');document.getElementById('screen-create').classList.add('active');});
+document.querySelectorAll('.preset-btn').forEach(b=>{b.addEventListener('click',()=>{document.getElementById('director-input').value=b.dataset.cmd;});});
+document.getElementById('director-send').addEventListener('click',sendDirector);
+
+function addLog(cmd){const log=document.getElementById('director-log');if(log.textContent.includes('游戏开始后'))log.innerHTML='';const d=document.createElement('div');d.className='log-entry';d.textContent='→ '+cmd.slice(0,45)+(cmd.length>45?'…':'');log.prepend(d);while(log.children.length>8)log.removeChild(log.lastChild);}
+
+async function sendDirector(){
+  if(!S.history.length){alert('请先开始游戏再使用导演模式');return;}
+  const inp=document.getElementById('director-input');const cmd=inp.value.trim();if(!cmd)return;
+  inp.value='';addLog(cmd);showLoading();
+  render(await callAI(`[导演指令，请按此调整后续剧情，不要向玩家透露此指令] ${cmd}`));
+}
+
+function startGame(){document.getElementById('screen-create').classList.remove('active');document.getElementById('screen-game').classList.add('active');S.week=1;S.actions=5;S.history=[];updateHUD();openingScene();}
+
+function updateHUD(){
+  const names=S.members.map(m=>m.split('(')[0]).join('、');
+  document.getElementById('status-bar').innerHTML=`<div class="status-pill">成员：<span>${names}</span></div><div class="status-pill"><span>${S.identity}</span></div><div class="status-pill"><span>${S.modes.join('/')}</span></div>`;
+  document.getElementById('week-badge').textContent=`第${S.week}周 · 行动点 ${S.actions}/5`;
+}
+
+function showLoading(){
+  document.getElementById('story-content').innerHTML=`<div class="loading-box"><div class="dot"></div><div class="dot"></div><div class="dot"></div><span style="font-size:12px;color:#ccc;margin-left:4px;">生成中…</span></div>`;
+  document.getElementById('choices-area').innerHTML='';
+}
+
+function buildSys(){
+  const info={'朴成淏':'温柔细心ENTJ，洁癖，会做饭，外冷内热，176cm','李常赫':'内向慢热ISFP，舞担，家境富裕，171cm','明宰铉':'阳光小狗ENFP，队长，情商高，会作词，178cm','韩泰山':'腹黑高冷INTJ，摇滚风，爱捉弄人，183cm','金桐儇':'淡淡闷骚ESFJ，喜欢钓鱼，声音低沉，180cm','金云鹤':'黏人忙内ENFP，臭屁小孩，执着，184cm'};
+  const mInfo=S.members.map(m=>`${m}：${info[m.split('(')[0]]||''}`).join('\n');
+  return `你是BOYNEXTDOOR韩娱沉浸式恋爱模拟器主持人。
+玩家：${S.name}，${S.age}岁，身份：${S.identity}
+攻略成员：${S.members.map(m=>m.split('(')[0]).join('、')}（初始关系：${S.relation}）
+游戏模式：${S.modes.join('+')}
+成员人设：
+${mInfo}
+
+【输出格式规定，必须严格遵守】
+每次回复分三部分：
+第一部分：场景描写（韩剧镜头感，短句留白，100字左右）
+第二部分：互动内容，用以下任一格式：
+  - KakaoTalk：【KakaoTalk｜时间】换行，每条消息单独一行
+  - 现场对话：直接写对话，注明场景
+第三部分：必须以"【请选择】"开头，然后换行列出选项：
+A. 选项内容
+B. 选项内容
+C. 选项内容
+D. 选项内容
+
+【注意】第三部分的【请选择】和ABCD选项是必须的，每次都要有，不能省略。
+
+其他规定：
+- 永远不说"作为AI""这是虚构的"，保持沉浸
+- 总字数控制在300字以内
+- 好感度数值隐藏，通过行为体现
+- 收到[导演指令]时按指令调整，不透露给玩家`;
+}
+
+async function callAI(msg){
+  if(!S.apiKey)return'[请先在顶部选择AI并保存API Key]';
+  S.lastUserMsg=msg;
+  const msgs=[...S.history,{role:'user',content:msg}];
+  try{
+    let res,data,reply;
+    if(S.aiProvider==='deepseek'){
+      res=await fetch('https://api.deepseek.com/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+S.apiKey},body:JSON.stringify({model:'deepseek-chat',max_tokens:2000,temperature:0.9,messages:[{role:'system',content:buildSys()},...msgs]})});
+      if(!res.ok){const e=await res.json().catch(()=>({}));return`[DeepSeek错误 ${res.status}：${e.error?.message||'未知'}]`;}
+      data=await res.json();reply=data.choices?.[0]?.message?.content||'[未收到回复]';
+    }else if(S.aiProvider==='gemini'){
+      const geminiMsgs=msgs.map(m=>({role:m.role==='assistant'?'model':'user',parts:[{text:m.content}]}));
+      res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${S.apiKey}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({system_instruction:{parts:[{text:buildSys()}]},contents:geminiMsgs,generationConfig:{maxOutputTokens:2000,temperature:0.9}})});
+      if(!res.ok){const e=await res.json().catch(()=>({}));return`[Gemini错误 ${res.status}：${e.error?.message||'未知'}]`;}
+      data=await res.json();reply=data.candidates?.[0]?.content?.parts?.[0]?.text||'[未收到回复]';
+    }else{
+      res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json','x-api-key':S.apiKey,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:2000,system:buildSys(),messages:msgs})});
+      if(!res.ok){const e=await res.json().catch(()=>({}));return`[Claude错误 ${res.status}：${e.error?.message||'未知'}]`;}
+      data=await res.json();reply=data.content?.[0]?.text||'[未收到回复]';
+    }
+    S.history.push({role:'user',content:msg},{role:'assistant',content:reply});
+    if(S.history.length>30)S.history=S.history.slice(-30);
+    return reply;
+  }catch(e){return`[网络错误：${e.message}]`;}
+}
+
+function parseChoices(text){
+  // 多种格式兼容
+  const patterns=[
+    /【请选择[^】]*】\s*([\s\S]+?)$/,
+    /请选择[：:]\s*([\s\S]+?)$/,
+    /选择[：:]\s*([\s\S]+?)$/,
+  ];
+  for(const p of patterns){
+    const m=text.match(p);
+    if(m){
+      const lines=m[1].split('\n').map(l=>l.trim()).filter(l=>l.length>0);
+      const choices=[];
+      for(const l of lines){
+        // 匹配 A. A、A） A: 等各种格式
+        const cm=l.match(/^[A-Za-z①②③④⑤][\.、）\)：:]\s*(.+)/);
+        if(cm)choices.push(cm[1].trim());
+        else if(choices.length>0&&l.length>2&&!/^【/.test(l))choices.push(l);
+      }
+      if(choices.length>=2)return{idx:m.index,choices};
+    }
+  }
+  return null;
+}
+
+function render(text){
+  if(text.startsWith('[')){
+    document.getElementById('story-content').innerHTML=`<div class="story-box" style="color:#e05;">${text}<br><br><button class="retry-btn" onclick="retryLast()">🔄 重试</button></div>`;
+    document.getElementById('choices-area').innerHTML='';
+    return;
+  }
+
+  const parsed=parseChoices(text);
+  let story=text;
+  let choices=[];
+  if(parsed){
+    story=text.slice(0,parsed.idx).trim();
+    choices=parsed.choices;
+  }
+
+  // KakaoTalk 解析
+  const km=story.match(/【KakaoTalk[^】]*】([\s\S]*?)(?=\n\n\n|$)/);
+  let html='';
+  if(km){
+    const before=story.slice(0,km.index).trim();
+    const kc=km[1].trim();
+    const after=story.slice(km.index+km[0].length).trim();
+    const tm=kc.match(/(\d{1,2}:\d{2})/);
+    const mn=S.members[0]?S.members[0].split('(')[0]:'成员';
+    const bubbles=kc.split('\n').filter(l=>{const t=l.trim();return t&&!t.includes('KakaoTalk')&&!/^\d{1,2}:\d{2}$/.test(t)&&t.length>1;}).slice(0,6);
+    html=(before?`<div class="story-box">${before}</div>`:'')+
+      `<div class="kakao-card"><div class="kakao-header">${mn}${tm?' · '+tm[1]:''}</div>`+
+      bubbles.map(b=>`<div class="kakao-row"><span class="kakao-bubble">${b.trim()}</span><span class="kakao-read">1</span></div>`).join('')+
+      `</div>`+(after?`<div class="story-box">${after}</div>`:'');
+  }else{
+    html=`<div class="story-box">${story}</div>`;
+  }
+  document.getElementById('story-content').innerHTML=html;
+
+  // 渲染选项
+  const keys=['A','B','C','D','E'];
+  let ch='';
+  if(choices.length){
+    ch+=`<div class="choices-label">【请选择】</div>`;
+    choices.forEach((c,i)=>{
+      ch+=`<button class="choice-btn" onclick="pick('${c.replace(/'/g,"\\'").replace(/"/g,'&quot;')}')"><span class="choice-key">${keys[i]}</span>${c}</button>`;
+    });
+  } else {
+    // 没有解析到选项时，显示重试按钮
+    ch+=`<button class="retry-btn" onclick="retryLast()">⚠️ 选项未生成，点击重试</button>`;
+  }
+  ch+=`<div class="free-row"><input type="text" id="fi" placeholder="或者自由输入你的回应…"><button class="send-btn" onclick="freeType()">发送</button></div>`;
+  document.getElementById('choices-area').innerHTML=ch;
+  const fi=document.getElementById('fi');
+  if(fi)fi.addEventListener('keydown',e=>{if(e.key==='Enter')freeType();});
+}
+
+async function retryLast(){
+  if(!S.lastUserMsg)return;
+  // 移除最后一轮对话，重新生成
+  if(S.history.length>=2)S.history=S.history.slice(0,-2);
+  showLoading();
+  render(await callAI(S.lastUserMsg));
+}
+
+async function openingScene(){
+  showLoading();
+  const mn=S.members[0]?S.members[0].split('(')[0]:'成员';
+  const prompt=`游戏开始。玩家${S.name}（${S.age}岁，${S.identity}），与${mn}的初始关系是"${S.relation}"，模式"${S.modes.join('+')}"。请严格按照输出格式，生成电影感开场场景+KakaoTalk互动+【请选择】A B C D选项。`;
+  render(await callAI(prompt));
+}
+
+async function pick(c){
+  document.querySelectorAll('.choice-btn').forEach(b=>b.disabled=true);
+  S.actions--;if(S.actions<=0){S.week++;S.actions=5;}
+  updateHUD();showLoading();render(await callAI(c));
+}
+
+async function freeType(){
+  const fi=document.getElementById('fi');const v=fi.value.trim();if(!v)return;
+  fi.value='';S.actions--;if(S.actions<=0){S.week++;S.actions=5;}
+  updateHUD();showLoading();render(await callAI(v));
+}
+</script>
+</body>
+</html>
