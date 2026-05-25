@@ -3,109 +3,129 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BOYNEXTDOOR 嫂嫂模拟器</title>
+<title>韩娱嫂嫂模拟器</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;}
 body{font-family:-apple-system,'Apple SD Gothic Neo','Noto Sans KR','PingFang SC',sans-serif;background:#fafafa;color:#1a1a1a;}
-#root{display:flex;max-width:900px;margin:0 auto;min-height:100vh;background:white;box-shadow:0 0 40px rgba(0,0,0,0.08);}
-#api-bar{position:fixed;top:0;left:0;right:0;z-index:100;background:#fff3f8;border-bottom:1px solid #f4b8cc;padding:8px 16px;display:flex;align-items:center;gap:8px;font-size:13px;flex-wrap:wrap;}
+#root{display:flex;max-width:960px;margin:0 auto;min-height:100vh;background:white;box-shadow:0 0 40px rgba(0,0,0,0.08);}
+#api-bar{position:fixed;top:0;left:0;right:0;z-index:100;background:#fff3f8;border-bottom:1px solid #f4b8cc;padding:7px 16px;display:flex;align-items:center;gap:8px;font-size:12px;flex-wrap:wrap;}
 #api-bar label{color:#993356;font-weight:600;white-space:nowrap;}
-#ai-select{border:1px solid #f4b8cc;border-radius:8px;padding:5px 10px;font-size:13px;background:white;color:#1a1a1a;cursor:pointer;}
-#api-key-input{flex:1;min-width:180px;border:1px solid #f4b8cc;border-radius:8px;padding:5px 10px;font-size:13px;font-family:monospace;color:#1a1a1a;background:white;max-width:400px;}
+#ai-select{border:1px solid #f4b8cc;border-radius:7px;padding:4px 8px;font-size:12px;background:white;color:#1a1a1a;cursor:pointer;}
+#api-key-input{flex:1;min-width:160px;border:1px solid #f4b8cc;border-radius:7px;padding:4px 10px;font-size:12px;font-family:monospace;color:#1a1a1a;background:white;max-width:380px;}
 #api-key-input:focus{outline:none;border-color:#D4537E;}
-#api-save-btn{background:#D4537E;color:white;border:none;border-radius:8px;padding:5px 14px;font-size:13px;cursor:pointer;white-space:nowrap;font-weight:500;}
+#api-save-btn{background:#D4537E;color:white;border:none;border-radius:7px;padding:4px 12px;font-size:12px;cursor:pointer;white-space:nowrap;font-weight:500;}
 #api-save-btn:hover{background:#c0426d;}
-#api-status{font-size:12px;color:#bbb;white-space:nowrap;}
+#api-status{font-size:11px;color:#bbb;white-space:nowrap;}
 .api-ok{color:#2d9e6b!important;font-weight:500;}
-#ai-hint{font-size:11px;color:#aaa;width:100%;padding-top:2px;}
-#game-panel{flex:1;min-width:0;padding:20px;padding-top:80px;}
-#director-panel{width:250px;flex-shrink:0;padding:20px;padding-top:80px;border-left:1px solid #f0f0f0;background:#fafafa;}
+#ai-hint{font-size:10px;color:#aaa;width:100%;padding-top:1px;}
+#game-panel{flex:1;min-width:0;padding:18px;padding-top:78px;}
+#director-panel{width:240px;flex-shrink:0;padding:18px;padding-top:78px;border-left:1px solid #f0f0f0;background:#fafafa;}
 .screen{display:none;}.screen.active{display:block;}
+
+/* 团体选择 */
+.group-pick-title{text-align:center;font-size:20px;font-weight:600;margin:16px 0 4px;}
+.group-pick-sub{text-align:center;font-size:13px;color:#888;margin-bottom:24px;}
+.group-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:8px;}
+.group-card{border:1.5px solid #e8e8e8;border-radius:12px;padding:20px 12px;text-align:center;cursor:pointer;transition:all 0.15s;background:white;}
+.group-card:hover{border-color:#D4537E;background:#fff5f8;}
+.group-card.selected{border-color:#D4537E;background:#fff0f5;}
+.group-emoji{font-size:28px;margin-bottom:6px;}
+.group-name{font-size:15px;font-weight:600;color:#1a1a1a;}
+.group-label{font-size:11px;color:#aaa;margin-top:2px;}
+.save-badge{display:inline-block;background:#fff0f5;border:1px solid #f4b8cc;color:#D4537E;border-radius:10px;font-size:10px;padding:2px 7px;margin-top:4px;}
+
+/* Create screen */
 .top-bar{text-align:center;padding:8px 0 2px;font-size:11px;color:#aaa;letter-spacing:2px;}
-.game-title{text-align:center;font-size:22px;font-weight:600;color:#1a1a1a;margin-bottom:2px;}
-.game-sub{text-align:center;font-size:13px;color:#888;margin-bottom:20px;}
-hr{border:none;border-top:1px solid #f0f0f0;margin:12px 0;}
-.field-label{font-size:11px;color:#888;letter-spacing:1px;margin-bottom:6px;}
-.field-block{margin-bottom:14px;}
-input[type=text],input[type=number]{width:100%;border:1px solid #e8e8e8;border-radius:8px;padding:9px 12px;font-size:14px;background:white;color:#1a1a1a;outline:none;transition:border-color 0.15s;}
+.game-title{text-align:center;font-size:21px;font-weight:600;color:#1a1a1a;margin-bottom:2px;}
+.game-sub{text-align:center;font-size:12px;color:#888;margin-bottom:18px;}
+hr{border:none;border-top:1px solid #f0f0f0;margin:10px 0;}
+.field-label{font-size:11px;color:#888;letter-spacing:1px;margin-bottom:5px;}
+.field-block{margin-bottom:13px;}
+input[type=text],input[type=number]{width:100%;border:1px solid #e8e8e8;border-radius:8px;padding:8px 11px;font-size:14px;background:white;color:#1a1a1a;outline:none;transition:border-color 0.15s;}
 input:focus{border-color:#D4537E;}
-.option-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
-.option-btn{border:1px solid #e8e8e8;border-radius:8px;padding:8px;font-size:12px;background:white;color:#1a1a1a;cursor:pointer;text-align:left;transition:all 0.15s;line-height:1.4;}
+.option-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px;}
+.option-btn{border:1px solid #e8e8e8;border-radius:8px;padding:7px;font-size:12px;background:white;color:#1a1a1a;cursor:pointer;text-align:left;transition:all 0.15s;line-height:1.4;}
 .option-btn:hover{background:#fdf0f4;border-color:#f4b8cc;}
 .option-btn.selected{border-color:#D4537E;background:#fff0f5;color:#72243E;}
 .opt-key{font-size:10px;color:#bbb;display:block;margin-bottom:1px;}
 .option-btn.selected .opt-key{color:#D4537E;}
-.member-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;}
-.member-card{border:1px solid #e8e8e8;border-radius:8px;padding:8px 4px;text-align:center;cursor:pointer;transition:all 0.15s;background:white;}
+.member-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;}
+.member-card{border:1px solid #e8e8e8;border-radius:8px;padding:7px 3px;text-align:center;cursor:pointer;transition:all 0.15s;background:white;}
 .member-card:hover{background:#fdf0f4;border-color:#f4b8cc;}
 .member-card.selected{border-color:#D4537E;background:#fff0f5;}
-.m-emoji{font-size:22px;margin-bottom:3px;}
+.m-emoji{font-size:20px;margin-bottom:2px;}
 .m-name{font-size:11px;font-weight:600;color:#1a1a1a;}
 .m-en{font-size:10px;color:#aaa;}
 .member-card.selected .m-name{color:#72243E;}
-.start-btn{width:100%;background:#D4537E;color:white;border:none;border-radius:10px;padding:13px;font-size:15px;font-weight:600;cursor:pointer;margin-top:16px;transition:opacity 0.15s;}
+.start-btn{width:100%;background:#D4537E;color:white;border:none;border-radius:10px;padding:12px;font-size:14px;font-weight:600;cursor:pointer;margin-top:14px;transition:opacity 0.15s;}
 .start-btn:hover{opacity:0.9;}
 .start-btn:disabled{opacity:0.35;cursor:not-allowed;}
-.back-btn{font-size:12px;color:#aaa;background:none;border:none;cursor:pointer;padding:0;margin-bottom:12px;}
+.back-link{font-size:12px;color:#aaa;background:none;border:none;cursor:pointer;padding:0;display:inline-block;margin-bottom:4px;}
+.back-link:hover{color:#D4537E;}
+
+/* Game screen */
+.back-btn{font-size:12px;color:#aaa;background:none;border:none;cursor:pointer;padding:0;margin-bottom:10px;display:flex;align-items:center;gap:4px;}
 .back-btn:hover{color:#D4537E;}
-.status-bar{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap;}
-.status-pill{background:#f7f7f7;border:1px solid #efefef;border-radius:20px;padding:3px 10px;font-size:11px;color:#888;}
+.status-bar{display:flex;gap:5px;margin-bottom:7px;flex-wrap:wrap;}
+.status-pill{background:#f7f7f7;border:1px solid #efefef;border-radius:20px;padding:2px 9px;font-size:11px;color:#888;}
 .status-pill span{color:#D4537E;font-weight:600;}
-.week-badge{background:#fff0f5;color:#993356;border-radius:20px;padding:3px 12px;font-size:11px;font-weight:500;display:inline-block;margin-bottom:12px;border:1px solid #f4b8cc;}
-.story-box{background:#f9f9f9;border-radius:12px;padding:18px;font-size:14px;line-height:2;color:#1a1a1a;margin-bottom:12px;min-height:80px;white-space:pre-wrap;border:1px solid #f0f0f0;}
-.kakao-card{background:#FEE500;border-radius:14px;padding:14px 16px;margin-bottom:12px;border:1px solid #e8d000;}
-.kakao-header{font-size:11px;color:#5a4a00;margin-bottom:10px;font-weight:500;}
-.kakao-bubble{background:white;border-radius:14px 14px 14px 4px;padding:9px 13px;font-size:13px;color:#1a1a1a;margin-bottom:6px;display:inline-block;max-width:88%;line-height:1.6;}
-.kakao-row{margin-bottom:4px;}
-.kakao-read{font-size:9px;color:#8a7200;margin-left:4px;vertical-align:bottom;}
-.ins-card{background:white;border:1px solid #e8e8e8;border-radius:12px;padding:14px;margin-bottom:12px;}
-.ins-header{font-size:12px;font-weight:600;color:#1a1a1a;margin-bottom:8px;display:flex;align-items:center;gap:6px;}
-.ins-content{font-size:13px;color:#555;line-height:1.6;margin-bottom:8px;}
+.week-badge{background:#fff0f5;color:#993356;border-radius:20px;padding:2px 10px;font-size:11px;font-weight:500;display:inline-block;margin-bottom:10px;border:1px solid #f4b8cc;}
+.save-indicator{font-size:10px;color:#aaa;margin-left:8px;}
+.story-box{background:#f9f9f9;border-radius:12px;padding:16px;font-size:14px;line-height:2;color:#1a1a1a;margin-bottom:10px;min-height:80px;white-space:pre-wrap;border:1px solid #f0f0f0;}
+.kakao-card{background:#FEE500;border-radius:14px;padding:13px 15px;margin-bottom:10px;border:1px solid #e8d000;}
+.kakao-header{font-size:11px;color:#5a4a00;margin-bottom:8px;font-weight:500;}
+.kakao-bubble{background:white;border-radius:14px 14px 14px 4px;padding:8px 12px;font-size:13px;color:#1a1a1a;margin-bottom:5px;display:inline-block;max-width:88%;line-height:1.6;}
+.kakao-row{margin-bottom:3px;}
+.kakao-read{font-size:9px;color:#8a7200;margin-left:3px;vertical-align:bottom;}
+.ins-card{background:white;border:1px solid #e8e8e8;border-radius:12px;padding:13px;margin-bottom:10px;}
+.ins-header{font-size:12px;font-weight:600;color:#1a1a1a;margin-bottom:7px;}
+.ins-content{font-size:13px;color:#555;line-height:1.6;margin-bottom:7px;}
 .ins-stats{font-size:11px;color:#aaa;}
-.weverse-card{background:#1c1c1e;border-radius:12px;padding:14px;margin-bottom:12px;}
-.weverse-header{font-size:12px;font-weight:600;color:#fff;margin-bottom:8px;}
-.weverse-content{font-size:13px;color:#ddd;line-height:1.6;margin-bottom:8px;}
-.weverse-stats{font-size:11px;color:#888;}
-.hotpost-card{background:#fff8f0;border:1px solid #ffe0b2;border-radius:12px;padding:14px;margin-bottom:12px;}
-.hotpost-title{font-size:12px;font-weight:600;color:#e65100;margin-bottom:8px;}
+.weverse-card{background:#1c1c1e;border-radius:12px;padding:13px;margin-bottom:10px;}
+.weverse-header{font-size:12px;font-weight:600;color:#fff;margin-bottom:7px;}
+.weverse-content{font-size:13px;color:#ddd;line-height:1.6;}
+.hotpost-card{background:#fff8f0;border:1px solid #ffe0b2;border-radius:12px;padding:13px;margin-bottom:10px;}
+.hotpost-title{font-size:12px;font-weight:600;color:#e65100;margin-bottom:7px;}
 .hotpost-content{font-size:12px;color:#555;line-height:1.8;}
-.choices-label{font-size:11px;color:#aaa;letter-spacing:1px;margin-bottom:8px;}
-.choice-btn{width:100%;border:1px solid #e8e8e8;border-radius:10px;padding:10px 12px;font-size:13px;background:white;color:#1a1a1a;cursor:pointer;text-align:left;margin-bottom:6px;transition:all 0.15s;display:flex;align-items:center;gap:8px;}
+.choices-label{font-size:11px;color:#aaa;letter-spacing:1px;margin-bottom:7px;}
+.choice-btn{width:100%;border:1px solid #e8e8e8;border-radius:10px;padding:9px 11px;font-size:13px;background:white;color:#1a1a1a;cursor:pointer;text-align:left;margin-bottom:5px;transition:all 0.15s;display:flex;align-items:center;gap:7px;}
 .choice-btn:hover{background:#fff0f5;border-color:#D4537E;}
 .choice-btn:disabled{opacity:0.5;cursor:not-allowed;}
-.choice-key{width:22px;height:22px;border-radius:50%;background:#fff0f5;color:#D4537E;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0;border:1px solid #f4b8cc;}
-.free-row{display:flex;gap:6px;margin-top:8px;}
+.choice-key{width:20px;height:20px;border-radius:50%;background:#fff0f5;color:#D4537E;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0;border:1px solid #f4b8cc;}
+.free-row{display:flex;gap:5px;margin-top:7px;}
 .free-row input{flex:1;font-size:13px;}
-.send-btn{background:#D4537E;color:white;border:none;border-radius:8px;padding:0 14px;font-size:13px;cursor:pointer;white-space:nowrap;font-weight:500;}
+.send-btn{background:#D4537E;color:white;border:none;border-radius:8px;padding:0 12px;font-size:13px;cursor:pointer;white-space:nowrap;font-weight:500;}
 .send-btn:hover{background:#c0426d;}
-.loading-box{display:flex;align-items:center;gap:8px;padding:20px;color:#ccc;font-size:13px;}
-.dot{width:6px;height:6px;border-radius:50%;background:#D4537E;animation:bonce 1.2s infinite;opacity:0.6;}
+.loading-box{display:flex;align-items:center;gap:7px;padding:18px;color:#ccc;font-size:13px;}
+.dot{width:5px;height:5px;border-radius:50%;background:#D4537E;animation:bonce 1.2s infinite;opacity:0.6;}
 .dot:nth-child(2){animation-delay:0.2s;}.dot:nth-child(3){animation-delay:0.4s;}
-@keyframes bonce{0%,80%,100%{transform:translateY(0);}40%{transform:translateY(-6px);opacity:1;}}
-.retry-btn{background:#f7f7f7;border:1px solid #e8e8e8;border-radius:8px;padding:8px 16px;font-size:13px;color:#888;cursor:pointer;margin-top:8px;display:block;}
+@keyframes bonce{0%,80%,100%{transform:translateY(0);}40%{transform:translateY(-5px);opacity:1;}}
+.retry-btn{background:#f7f7f7;border:1px solid #e8e8e8;border-radius:8px;padding:7px 14px;font-size:12px;color:#888;cursor:pointer;margin-top:7px;display:inline-block;}
 .retry-btn:hover{background:#fff0f5;border-color:#D4537E;color:#D4537E;}
-.dir-title{font-size:13px;font-weight:600;color:#1a1a1a;padding-bottom:10px;border-bottom:1px solid #f0f0f0;margin-bottom:12px;}
-.dir-desc{font-size:11px;color:#aaa;line-height:1.7;margin-bottom:14px;}
-.sec-label{font-size:11px;color:#888;font-weight:500;margin-bottom:6px;}
-.preset-btn{width:100%;border:1px solid #e8e8e8;border-radius:8px;padding:8px 10px;font-size:12px;background:white;color:#555;cursor:pointer;text-align:left;margin-bottom:5px;transition:all 0.15s;line-height:1.4;}
+
+/* Director */
+.dir-title{font-size:13px;font-weight:600;color:#1a1a1a;padding-bottom:9px;border-bottom:1px solid #f0f0f0;margin-bottom:11px;}
+.dir-desc{font-size:11px;color:#aaa;line-height:1.7;margin-bottom:13px;}
+.sec-label{font-size:11px;color:#888;font-weight:500;margin-bottom:5px;}
+.preset-btn{width:100%;border:1px solid #e8e8e8;border-radius:7px;padding:7px 9px;font-size:11px;background:white;color:#555;cursor:pointer;text-align:left;margin-bottom:4px;transition:all 0.15s;line-height:1.4;}
 .preset-btn:hover{background:#fff0f5;border-color:#D4537E;color:#72243E;}
-.dir-textarea{width:100%;border:1px solid #e8e8e8;border-radius:8px;padding:9px 10px;font-size:12px;background:white;color:#1a1a1a;outline:none;resize:none;min-height:90px;line-height:1.6;font-family:inherit;margin-bottom:8px;}
+.dir-textarea{width:100%;border:1px solid #e8e8e8;border-radius:8px;padding:8px 9px;font-size:11px;background:white;color:#1a1a1a;outline:none;resize:none;min-height:80px;line-height:1.6;font-family:inherit;margin-bottom:7px;}
 .dir-textarea:focus{border-color:#D4537E;}
-.dir-send{width:100%;background:#f7f7f7;color:#555;border:1px solid #e8e8e8;border-radius:8px;padding:9px;font-size:12px;cursor:pointer;transition:all 0.15s;font-weight:500;}
+.dir-send{width:100%;background:#f7f7f7;color:#555;border:1px solid #e8e8e8;border-radius:7px;padding:8px;font-size:11px;cursor:pointer;transition:all 0.15s;font-weight:500;}
 .dir-send:hover{background:#fff0f5;border-color:#D4537E;color:#72243E;}
-.dir-log{font-size:11px;color:#bbb;background:#f9f9f9;border-radius:8px;padding:8px 10px;min-height:50px;line-height:1.8;border:1px solid #f0f0f0;margin-top:6px;}
-.log-entry{color:#aaa;padding:2px 0;border-bottom:1px solid #f0f0f0;}
+.dir-log{font-size:10px;color:#bbb;background:#f9f9f9;border-radius:7px;padding:7px 9px;min-height:40px;line-height:1.8;border:1px solid #f0f0f0;margin-top:5px;}
+.log-entry{color:#aaa;padding:1px 0;border-bottom:1px solid #f0f0f0;}
 .log-entry:last-child{border-bottom:none;}
-.gap12{margin-bottom:12px;}
+.gap10{margin-bottom:10px;}
 </style>
 </head>
 <body>
 <div id="api-bar">
   <label>AI引擎：</label>
   <select id="ai-select">
-    <option value="deepseek">🤖 DeepSeek R1（推荐·国内可用）</option>
-    <option value="gemini">✨ Gemini（免费·需Google账号）</option>
-    <option value="claude">🌟 Claude（效果最佳·需境外卡）</option>
+    <option value="deepseek">🤖 DeepSeek R1（推荐）</option>
+    <option value="gemini">✨ Gemini（免费）</option>
+    <option value="claude">🌟 Claude（最佳）</option>
   </select>
   <input type="password" id="api-key-input" placeholder="粘贴 API Key…">
   <button id="api-save-btn">保存</button>
@@ -115,9 +135,34 @@ input:focus{border-color:#D4537E;}
 
 <div id="root">
   <div id="game-panel">
-    <div id="screen-create" class="screen active">
-      <div class="top-bar">BOYNEXTDOOR</div>
-      <div class="game-title">嫂嫂模拟器</div>
+
+    <!-- 团体选择 -->
+    <div id="screen-group" class="screen active">
+      <div style="height:20px"></div>
+      <div class="group-pick-title">韩娱嫂嫂模拟器</div>
+      <div class="group-pick-sub">选择你的团体，开始你的故事</div>
+      <div class="group-grid" id="group-grid">
+        <div class="group-card" data-group="BND">
+          <div class="group-emoji">🐱</div>
+          <div class="group-name">BOYNEXTDOOR</div>
+          <div class="group-label">KOZ · HYBE</div>
+          <div id="bnd-save-badge" style="display:none"><span class="save-badge">📂 有存档</span></div>
+        </div>
+        <div class="group-card" data-group="TWS">
+          <div class="group-emoji">🦌</div>
+          <div class="group-name">TWS</div>
+          <div class="group-label">Pledis · HYBE</div>
+          <div id="tws-save-badge" style="display:none"><span class="save-badge">📂 有存档</span></div>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:10px;font-size:12px;color:#bbb;">更多团体持续更新中…</div>
+    </div>
+
+    <!-- 角色创建 -->
+    <div id="screen-create" class="screen">
+      <button class="back-link" id="back-to-group">← 重新选择团体</button>
+      <div class="top-bar" id="create-group-label">BOYNEXTDOOR</div>
+      <div class="game-title" id="create-title">嫂嫂模拟器</div>
       <div class="game-sub">创建你的角色，进入韩娱世界</div>
       <hr>
       <div class="field-block"><div class="field-label">姓名</div><input type="text" id="input-name" placeholder="输入你的名字" maxlength="20"></div>
@@ -163,143 +208,290 @@ input:focus{border-color:#D4537E;}
       </div>
       <div class="field-block">
         <div class="field-label">可攻略成员（可多选）</div>
-        <div class="member-grid" id="member-grid">
-          <div class="member-card" data-val="朴成淏(Sungho)"><div class="m-emoji">🐱</div><div class="m-name">朴成淏</div><div class="m-en">Sungho</div></div>
-          <div class="member-card" data-val="李常赫(Riwoo)"><div class="m-emoji">🎨</div><div class="m-name">李常赫</div><div class="m-en">Riwoo</div></div>
-          <div class="member-card" data-val="明宰铉(Jaehyun)"><div class="m-emoji">🐶</div><div class="m-name">明宰铉</div><div class="m-en">Jaehyun</div></div>
-          <div class="member-card" data-val="韩泰山(Taesan)"><div class="m-emoji">🐈‍⬛</div><div class="m-name">韩泰山</div><div class="m-en">Taesan</div></div>
-          <div class="member-card" data-val="金桐儇(Leehan)"><div class="m-emoji">🎣</div><div class="m-name">金桐儇</div><div class="m-en">Leehan</div></div>
-          <div class="member-card" data-val="金云鹤(Woonhak)"><div class="m-emoji">☃️</div><div class="m-name">金云鹤</div><div class="m-en">Woonhak</div></div>
-        </div>
+        <div class="member-grid" id="member-grid"></div>
       </div>
       <button class="start-btn" id="start-btn" disabled>开始你的故事 →</button>
     </div>
 
+    <!-- 游戏主界面 -->
     <div id="screen-game" class="screen">
-      <button class="back-btn" id="back-btn">← 重新创建角色</button>
+      <div style="display:flex;align-items:center;margin-bottom:10px;">
+        <button class="back-btn" id="back-btn" style="margin-bottom:0">← 返回选团</button>
+        <span class="save-indicator" id="save-indicator">💾 自动存档中</span>
+      </div>
       <div class="status-bar" id="status-bar"></div>
       <div class="week-badge" id="week-badge"></div>
       <div id="story-content"></div>
       <div id="choices-area"></div>
     </div>
+
   </div>
 
   <div id="director-panel">
     <div class="dir-title">🎬 导演模式</div>
-    <div class="dir-desc">脱离剧情，直接指挥 AI。玩家看不到这些指令，仅作幕后调整。</div>
-    <div class="gap12">
+    <div class="dir-desc">脱离剧情直接指挥AI，玩家看不到这些指令。</div>
+    <div class="gap10">
       <div class="sec-label">快捷指令</div>
-      <button class="preset-btn" data-cmd="我不喜欢刚才那段剧情，请完全重新生成，换一个不同场景">🔄 重新生成上一段</button>
+      <button class="preset-btn" data-cmd="我不喜欢刚才那段剧情，请完全重新生成，换一个不同场景和氛围">🔄 重新生成上一段</button>
       <button class="preset-btn" data-cmd="接下来的剧情往更甜蜜的方向发展，多一些暧昧互动">🍬 往更甜蜜发展</button>
       <button class="preset-btn" data-cmd="触发一个深夜KakaoTalk暧昧消息事件，对方欲言又止">🌙 触发深夜消息</button>
-      <button class="preset-btn" data-cmd="触发修罗场事件，让其他成员也出现，制造三角关系冲突">⚡ 触发修罗场</button>
+      <button class="preset-btn" data-cmd="触发醉酒消息事件，成员深夜发来醉酒消息">🍺 触发醉酒消息</button>
+      <button class="preset-btn" data-cmd="触发修罗场事件，让其他成员也出现，制造冲突">⚡ 触发修罗场</button>
       <button class="preset-btn" data-cmd="触发Dispatch偷拍或恋情曝光危机，韩网开始讨论">📸 触发黑料危机</button>
-      <button class="preset-btn" data-cmd="触发一个Weverse或Instagram互动事件，成员发帖暗示">📱 触发社交媒体事件</button>
       <button class="preset-btn" data-cmd="触发Instagram小号偷偷点赞或关注事件">👁 触发小号事件</button>
-      <button class="preset-btn" data-cmd="触发直播事故，镜头里出现玩家身影或声音，粉丝弹幕爆炸">📺 触发直播事故</button>
-      <button class="preset-btn" data-cmd="快进一周，AI生成本周小结，然后开启下一周">⏩ 快进一周</button>
+      <button class="preset-btn" data-cmd="触发直播事故，镜头里出现玩家身影或声音，弹幕爆炸">📺 触发直播事故</button>
+      <button class="preset-btn" data-cmd="触发团体宿舍群聊事件，成员们在群里聊天">💬 触发群聊事件</button>
+      <button class="preset-btn" data-cmd="快进一周，AI生成本周完整小结（含关系变化和舆论动态），然后开启下一周">⏩ 快进一周+周报</button>
     </div>
-    <div class="gap12">
+    <div class="gap10">
       <div class="sec-label">自由指令</div>
-      <textarea class="dir-textarea" id="director-input" placeholder="例如：&#10;· 不喜欢AI让成员太主动&#10;· 希望多练习室场景&#10;· 调整某成员的性格细节&#10;· 触发醉酒消息事件"></textarea>
+      <textarea class="dir-textarea" id="director-input" placeholder="例如：&#10;· 不喜欢成员太主动&#10;· 多一些练习室场景&#10;· 调整某成员性格细节&#10;· 撤回上一个AI的自作主张"></textarea>
       <button class="dir-send" id="director-send">发送指令 →</button>
     </div>
     <div>
       <div class="sec-label">指令日志</div>
-      <div class="dir-log" id="director-log">游戏开始后显示你的指令记录。</div>
+      <div class="dir-log" id="director-log">游戏开始后显示指令记录。</div>
     </div>
   </div>
 </div>
 
 <script>
-const S={name:'',age:'',identity:'',relation:'',modes:[],members:[],week:1,actions:5,history:[],apiKey:'',aiProvider:'deepseek',lastUserMsg:''};
-
-const HINTS={
-  deepseek:'去 platform.deepseek.com 注册 → API Keys → 创建（充值10元即可）',
-  gemini:'去 aistudio.google.com 登录Google账号 → Get API Key（完全免费）',
-  claude:'去 console.anthropic.com 注册 → API Keys → 需充值$5'
+// ========== 数据库 ==========
+const DB={
+  BND:{
+    name:'BOYNEXTDOOR', label:'KOZ · HYBE', fanName:'ONEDOOR', emoji:'🐱',
+    dormitory:'宿舍楼上层：朴成淏、李常赫、韩泰山为室友；楼下层：明宰铉、金桐儇、金云鹤为室友',
+    groupChat:'BOYNEXTDOOR宿舍群聊',
+    members:[
+      {name:'朴成淏',en:'Sungho',emoji:'🐱',val:'朴成淏(Sungho)',profile:`朴成淏(Sungho) 🐱 2003.9.4 处女座 176cm ENTJ
+性格：温柔细心、情绪稳定、洁癖、善良、对谁都礼貌温和
+特点：会做饭会收拾、肩膀宽、看似难接近但相处后疯狂撒娇、擅长主动但会慢慢诱导你走向他
+雷点：被欺骗、没有回应、被无视
+剧情方向：轻描淡写的关心、不动声色已经看了你很久、一起打游戏做饭、让人感到舒服的存在`},
+      {name:'李常赫',en:'Riwoo',emoji:'🎨',val:'李常赫(Riwoo)',profile:`李常赫(Riwoo) 🎨 2003.10.22 天秤座 171cm ISFP
+性格：内向慢热、自律、对自己要求极高、冷幽默、体贴细腻
+特点：有时做美甲、家境富裕、最爱甜辣鸡块和甜食、熟悉后撒娇讲冷笑话、默默照顾喜欢的人
+雷点：没有边界感、不上进、关系混乱
+剧情方向：烤肉店约会帮你烤好肉、心思敏感细腻、热忱回应你的喜欢`},
+      {name:'明宰铉',en:'Jaehyun',emoji:'🐶',val:'明宰铉(Jaehyun)',profile:`明宰铉(Jaehyun) 🐶 2003.12.4 射手座 178cm ENFP 队长
+性格：活泼成熟、高能量、乐观努力、情商高、善良
+特点：会作词作曲、遇事靠谱、愿意表达爱、记得所有人的喜好
+雷点：不信任、冷暴力、欺骗
+剧情方向：雨夜送你回家、不动声色替你解决麻烦、为你写歌`},
+      {name:'韩泰山',en:'Taesan',emoji:'🐈‍⬛',val:'韩泰山(Taesan)',profile:`韩泰山(Taesan) 🐈‍⬛ 原名韩东旼 183cm INTJ
+性格：外冷内热、腹黑、叛逆摇滚风、高冷、喜欢独处、傲娇
+特点：会伪装情绪、感情细腻、参与词曲创作、喜欢捉弄喜欢的人、私下害羞撒娇、占有欲强、喜欢DIY
+雷点：被辜负、不被理解
+剧情方向：捉弄你但私下温柔、傲娇被戳穿、为你写歌`},
+      {name:'金桐儇',en:'Leehan',emoji:'🎣',val:'金桐儇(Leehan)',profile:`金桐儇(Leehan) 🎣 180cm ESFJ
+性格：淡淡的、闷骚、声音低沉性感
+特点：喜欢钓鱼、话不多但细心、情感内敛
+剧情方向：不动声色的关注、低调温柔`},
+      {name:'金云鹤',en:'Woonhak',emoji:'☃️',val:'金云鹤(Woonhak)',profile:`金云鹤(Woonhak) ☃️ 忙内 184cm ENFP
+性格：黏人、敏感、对所有人热情、臭屁小孩、爱撒娇
+特点：执着、充满活力、会主动黏着喜欢的人
+剧情方向：各种借口黏着你、撒娇、忙内的意外成熟瞬间`}
+    ]
+  },
+  TWS:{
+    name:'TWS', label:'Pledis · HYBE', fanName:'42(SAI)', emoji:'🦌',
+    dormitory:'宿舍（单层）：申惟与崔英宰室友；金道勋与韩志薰室友；韩振与李炅潣室友',
+    groupChat:'TWS宿舍群聊',
+    members:[
+      {name:'申惟',en:'Shinyu',emoji:'🦌',val:'申惟(Shinyu)',profile:`申惟(Shinyu) 🦌 原名申晶㬊 2003.11.7 182cm INFP 队长/大哥
+性格：内敛、责任感强、温柔、慢热、天然呆、腼腆
+特点：家有两位姐姐关系好、爱吃东西但有行程时自律、说话很温柔、对不熟的人会紧张熟悉后发现有些腹黑、占有欲强、内心世界丰富
+雷点：对他忽冷忽热、对他没有偏爱
+剧情方向：一起回礼山、烤肉店他主动帮你烤肉、说完情话自己先害羞、喜欢看你脸红`},
+      {name:'金道勋',en:'Dohoon',emoji:'🐶',val:'金道勋(Dohoon)',profile:`金道勋(Dohoon) 🐶 2005.1.30 水瓶座 182cm ISFP
+性格：外热内冷、边界感强、完美主义、高配得感、高自尊、直率
+特点：爱上一个人完全藏不住会不顾一切奔向她、舞台开朗小狗私下冷冷潮男、工作生活分得很开、爱很真诚会直接表现、不轻易吐露烦恼习惯独自处理
+雷点：贬低他、冷暴力、没有边界感、说教
+剧情方向：重返翰林艺术高中、一起探店拍照、打歌ending直接抱住你`},
+      {name:'崔英宰',en:'Youngjae',emoji:'🌿',val:'崔英宰(Youngjae)',profile:`崔英宰(Youngjae) 🌿 2005.5.31 183cm ISTJ
+性格：温柔、平淡、情绪稳定、边界感强、脾气好、体贴
+特点：看上去冷冷但很温柔、有起床气、喜欢分享生活小细节、你哭时抱住你等情绪稳定后分析问题、耐心观察你的需求
+雷点：已读不回、没有边界感、不稳定的关系
+剧情方向：你难过时抱你摸头、一起做早饭`},
+      {name:'韩振',en:'Hanjin',emoji:'🌊',val:'韩振(Hanjin)',profile:`韩振(Hanjin) 🌊 2006.1.5 中国河南新乡人 INFJ
+性格：善良、温柔、体贴、开朗、内核强大、有勇气毅力
+特点：承受能力强、比较有主见、喜欢吃海底捞、对自己要求高（早起皮肤管理做妆造）、对他人不吝夸奖、对喜欢的人很会撒娇、出道前是中国小网红
+雷点：冷暴力、若即若离
+剧情方向：一起回河南新乡、在他困难时陪伴他`},
+      {name:'韩志薰',en:'Jihoon',emoji:'🪼',val:'韩志薰(Jihoon)',profile:`韩志薰(Jihoon) 🪼 2006.3.28 INFJ
+性格：阳光、开朗、善良、温柔、充满活力、治愈笑容、细腻
+特点：12岁开始当练习生、很喜欢跳舞、受委屈不轻易倾诉、笑容印象深刻、会为喜欢的人排忧解难、喜欢上一个人完全藏不住但对喜欢的人占有欲强
+雷点：冷暴力、怀疑他
+剧情方向：一起见他姐姐、一起去水族馆`},
+      {name:'李炅潣',en:'Kyungmin',emoji:'⭐',val:'李炅潣(Kyungmin)',profile:`李炅潣(Kyungmin) ⭐ 2007.10.2 忙内 ISFP
+性格：忙内、年下、粘人、可靠、责任心强、努力、反差
+特点：虽是忙内但很值得依赖、慕强的同时也要强、知道自己想要什么就去做、对喜欢的人很粘人、有野心、会逗喜欢的人开心、善于发现身边人情绪
+雷点：没有双向互动、不尊重他、冷暴力
+剧情方向：参加他的毕业典礼、和他一起尝试新事物`}
+    ]
+  }
 };
-const aiSelect=document.getElementById('ai-select');
-const hintEl=document.getElementById('ai-hint');
-aiSelect.addEventListener('change',()=>{S.aiProvider=aiSelect.value;hintEl.textContent='📌 '+HINTS[S.aiProvider];document.getElementById('api-status').textContent='未设置';document.getElementById('api-status').className='';S.apiKey='';document.getElementById('api-key-input').value='';});
-hintEl.textContent='📌 '+HINTS['deepseek'];
-document.getElementById('api-save-btn').addEventListener('click',()=>{const k=document.getElementById('api-key-input').value.trim();if(!k)return;S.apiKey=k;document.getElementById('api-status').textContent='✅ 已设置';document.getElementById('api-status').className='api-ok';});
 
+// ========== 状态 ==========
+const S={
+  name:'',age:'',identity:'',relation:'',modes:[],members:[],
+  week:1,actions:5,history:[],apiKey:'',aiProvider:'deepseek',
+  lastUserMsg:'',currentGroup:'BND'
+};
+
+// ========== API BAR ==========
+const HINTS={
+  deepseek:'platform.deepseek.com 注册 → API Keys（充值10元）',
+  gemini:'aistudio.google.com 登录Google账号 → Get API Key（免费）',
+  claude:'console.anthropic.com 注册 → API Keys（需充值$5）'
+};
+const aiSel=document.getElementById('ai-select');
+const hintEl=document.getElementById('ai-hint');
+aiSel.addEventListener('change',()=>{S.aiProvider=aiSel.value;hintEl.textContent='📌 '+HINTS[S.aiProvider];document.getElementById('api-status').textContent='未设置';document.getElementById('api-status').className='';S.apiKey='';document.getElementById('api-key-input').value='';});
+hintEl.textContent='📌 '+HINTS['deepseek'];
+document.getElementById('api-save-btn').addEventListener('click',()=>{
+  const k=document.getElementById('api-key-input').value.trim();if(!k)return;
+  S.apiKey=k;
+  // 存key到localStorage
+  localStorage.setItem('sim_apikey',k);
+  localStorage.setItem('sim_provider',S.aiProvider);
+  document.getElementById('api-status').textContent='✅ 已保存';document.getElementById('api-status').className='api-ok';
+});
+// 恢复已保存的key
+const savedKey=localStorage.getItem('sim_apikey');
+const savedProvider=localStorage.getItem('sim_provider');
+if(savedKey){S.apiKey=savedKey;document.getElementById('api-key-input').value=savedKey;document.getElementById('api-status').textContent='✅ 已保存';document.getElementById('api-status').className='api-ok';}
+if(savedProvider){S.aiProvider=savedProvider;aiSel.value=savedProvider;hintEl.textContent='📌 '+HINTS[savedProvider];}
+
+// ========== 存档系统 ==========
+function saveKey(group){return `sim_save_${group}`;}
+function saveGame(){
+  const data={name:S.name,age:S.age,identity:S.identity,relation:S.relation,modes:S.modes,members:S.members,week:S.week,actions:S.actions,history:S.history.slice(-20),currentGroup:S.currentGroup};
+  localStorage.setItem(saveKey(S.currentGroup),JSON.stringify(data));
+  document.getElementById('save-indicator').textContent='💾 已存档';
+  setTimeout(()=>document.getElementById('save-indicator').textContent='',2000);
+}
+function loadGame(group){
+  const raw=localStorage.getItem(saveKey(group));
+  if(!raw)return false;
+  try{
+    const d=JSON.parse(raw);
+    Object.assign(S,d);S.currentGroup=group;
+    return true;
+  }catch{return false;}
+}
+function hasSave(group){return!!localStorage.getItem(saveKey(group));}
+
+// ========== 团体选择 ==========
+function checkSaveBadges(){
+  document.getElementById('bnd-save-badge').style.display=hasSave('BND')?'block':'none';
+  document.getElementById('tws-save-badge').style.display=hasSave('TWS')?'block':'none';
+}
+checkSaveBadges();
+
+document.getElementById('group-grid').querySelectorAll('.group-card').forEach(card=>{
+  card.addEventListener('click',()=>{
+    const g=card.dataset.group;
+    S.currentGroup=g;
+    if(hasSave(g)){
+      // 有存档，询问是否继续
+      if(confirm('发现存档！点确定继续上次的故事，点取消重新开始。')){
+        loadGame(g);
+        showGameScreen();
+        return;
+      }
+    }
+    showCreateScreen(g);
+  });
+});
+
+function showGroupScreen(){
+  checkSaveBadges();
+  switchScreen('screen-group');
+}
+function showCreateScreen(g){
+  const grp=DB[g];
+  document.getElementById('create-group-label').textContent=grp.name;
+  document.getElementById('create-title').textContent='嫂嫂模拟器';
+  // 渲染成员
+  const grid=document.getElementById('member-grid');
+  grid.innerHTML='';
+  grp.members.forEach(m=>{
+    const div=document.createElement('div');
+    div.className='member-card';div.dataset.val=m.val;
+    div.innerHTML=`<div class="m-emoji">${m.emoji}</div><div class="m-name">${m.name}</div><div class="m-en">${m.en}</div>`;
+    div.addEventListener('click',()=>{div.classList.toggle('selected');S.members=[...grid.querySelectorAll('.selected')].map(x=>x.dataset.val);chk();});
+    grid.appendChild(div);
+  });
+  // 重置表单
+  S.name='';S.age='';S.identity='';S.relation='';S.modes=[];S.members=[];S.week=1;S.actions=5;S.history=[];
+  document.getElementById('input-name').value='';
+  document.getElementById('input-age').value='';
+  document.querySelectorAll('#identity-grid .option-btn, #relation-grid .option-btn, #mode-grid .option-btn').forEach(b=>b.classList.remove('selected'));
+  document.getElementById('start-btn').disabled=true;
+  switchScreen('screen-create');
+}
+function showGameScreen(){
+  updateHUD();
+  switchScreen('screen-game');
+  if(S.history.length===0)openingScene();
+  else{
+    // 恢复存档，重新渲染最后一轮AI回复
+    const last=S.history[S.history.length-1];
+    if(last&&last.role==='assistant')render(last.content);
+    else openingScene();
+  }
+}
+function switchScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+// ========== 表单交互 ==========
 function singleGrid(id,key){document.getElementById(id).querySelectorAll('[data-val]').forEach(b=>{b.addEventListener('click',()=>{document.getElementById(id).querySelectorAll('[data-val]').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');S[key]=b.dataset.val;chk();});});}
 function multiGrid(id,key){document.getElementById(id).querySelectorAll('[data-val]').forEach(b=>{b.addEventListener('click',()=>{b.classList.toggle('selected');S[key]=[...document.getElementById(id).querySelectorAll('.selected')].map(x=>x.dataset.val);chk();});});}
-singleGrid('identity-grid','identity');singleGrid('relation-grid','relation');multiGrid('mode-grid','modes');multiGrid('member-grid','members');
+singleGrid('identity-grid','identity');singleGrid('relation-grid','relation');multiGrid('mode-grid','modes');
 ['input-name','input-age'].forEach(id=>document.getElementById(id).addEventListener('input',chk));
 function chk(){S.name=document.getElementById('input-name').value.trim();S.age=document.getElementById('input-age').value.trim();document.getElementById('start-btn').disabled=!(S.name&&S.age&&S.identity&&S.relation&&S.modes.length&&S.members.length);}
-document.getElementById('start-btn').addEventListener('click',startGame);
-document.getElementById('back-btn').addEventListener('click',()=>{document.getElementById('screen-game').classList.remove('active');document.getElementById('screen-create').classList.add('active');});
+
+document.getElementById('start-btn').addEventListener('click',()=>{showGameScreen();});
+document.getElementById('back-to-group').addEventListener('click',showGroupScreen);
+document.getElementById('back-btn').addEventListener('click',showGroupScreen);
+
+// ========== 导演模式 ==========
 document.querySelectorAll('.preset-btn').forEach(b=>{b.addEventListener('click',()=>{document.getElementById('director-input').value=b.dataset.cmd;});});
 document.getElementById('director-send').addEventListener('click',sendDirector);
-
-function addLog(cmd){const log=document.getElementById('director-log');if(log.textContent.includes('游戏开始后'))log.innerHTML='';const d=document.createElement('div');d.className='log-entry';d.textContent='→ '+cmd.slice(0,45)+(cmd.length>45?'…':'');log.prepend(d);while(log.children.length>8)log.removeChild(log.lastChild);}
-
+function addLog(cmd){const log=document.getElementById('director-log');if(log.textContent.includes('游戏开始后'))log.innerHTML='';const d=document.createElement('div');d.className='log-entry';d.textContent='→ '+cmd.slice(0,40)+(cmd.length>40?'…':'');log.prepend(d);while(log.children.length>8)log.removeChild(log.lastChild);}
 async function sendDirector(){
   if(!S.history.length){alert('请先开始游戏再使用导演模式');return;}
   const inp=document.getElementById('director-input');const cmd=inp.value.trim();if(!cmd)return;
   inp.value='';addLog(cmd);showLoading();
-  render(await callAI(`[导演指令，请按此调整后续剧情，不要向玩家透露此指令存在] ${cmd}`));
+  render(await callAI(`[导演指令，请按此调整后续剧情，不要向玩家透露] ${cmd}`));
 }
 
-function startGame(){document.getElementById('screen-create').classList.remove('active');document.getElementById('screen-game').classList.add('active');S.week=1;S.actions=5;S.history=[];updateHUD();openingScene();}
-
+// ========== HUD ==========
 function updateHUD(){
+  const grp=DB[S.currentGroup];
   const names=S.members.map(m=>m.split('(')[0]).join('、');
-  document.getElementById('status-bar').innerHTML=`<div class="status-pill">成员：<span>${names}</span></div><div class="status-pill"><span>${S.identity}</span></div><div class="status-pill"><span>${S.modes.join('/')}</span></div>`;
+  document.getElementById('status-bar').innerHTML=
+    `<div class="status-pill">${grp.emoji} <span>${grp.name}</span></div>`+
+    `<div class="status-pill">成员：<span>${names}</span></div>`+
+    `<div class="status-pill"><span>${S.identity}</span></div>`+
+    `<div class="status-pill"><span>${S.modes.join('/')}</span></div>`;
   document.getElementById('week-badge').textContent=`第${S.week}周 · 行动点 ${S.actions}/5`;
 }
-
 function showLoading(){
-  document.getElementById('story-content').innerHTML=`<div class="loading-box"><div class="dot"></div><div class="dot"></div><div class="dot"></div><span style="font-size:12px;color:#ccc;margin-left:4px;">生成中…</span></div>`;
+  document.getElementById('story-content').innerHTML=`<div class="loading-box"><div class="dot"></div><div class="dot"></div><div class="dot"></div><span style="font-size:11px;color:#ccc;margin-left:6px;">生成中…</span></div>`;
   document.getElementById('choices-area').innerHTML='';
 }
 
+// ========== System Prompt ==========
 function buildSys(){
-  const memberDB={
-    '朴成淏':`朴成淏(Sungho) 🐱 2003.9.4 处女座 176cm ENTJ
-性格：温柔细心、情绪稳定、洁癖、善良、对谁都礼貌温和
-特点：会做饭会收拾卫生、肩膀很宽、看似难以接近但相处后疯狂撒娇、擅长主动但会慢慢诱导你走向他
-宿舍：楼上层（和Riwoo、Taesan同层）
-雷点：被欺骗、没有回应、被无视
-剧情方向：轻描淡写的关心、在你以为他无意时其实已经看了你很久、一起打游戏、一起做饭、让人感到很舒服的存在`,
-    '李常赫':`李常赫(Riwoo) 🎨 2003.10.22 天秤座 171cm ISFP
-性格：内向慢热、自律、对自己要求极高、冷幽默、体贴细腻、责任感强
-特点：有时候做美甲、家里很有钱（首尔小富少）、最喜欢甜辣鸡块和甜食、对身材管理严格、熟悉后会撒娇讲冷笑话、会默默照顾喜欢的人
-宿舍：楼上层（和Sungho、Taesan同层）
-雷点：没有边界感、不上进、关系混乱
-剧情方向：烤肉店约会帮你烤好肉、遇到困惑时积极引导、心思敏感细腻、热忱地积极回应你的喜欢`,
-    '明宰铉':`明宰铉(Jaehyun) 🐶 2003.12.4 射手座 178cm ENFP
-性格：活泼、成熟、队长、高能量、乐观努力、情商高、善良
-特点：会作词作曲、能给你带来能量、遇到事情很靠谱、很愿意表达自己的爱、能记得所有人的喜好
-宿舍：楼下层（和Leehan、Woonhak同层）
-雷点：不信任、冷暴力、欺骗
-剧情方向：雨夜送你回家、不动声色替你解决麻烦、你习惯依赖他、为你写歌`,
-    '韩泰山':`韩泰山(Taesan) 🐈‍⬛ 原名韩东旼 183cm INTJ
-性格：外冷内热、腹黑、叛逆摇滚风、高冷、喜欢独处、傲娇
-特点：会伪装情绪难以看穿、感情细腻、参与团内多首词曲创作、喜欢捉弄喜欢的人、恋爱时像个孩子、私下会害羞撒娇、喜欢DIY、非常可靠安全感十足、占有欲强
-宿舍：楼上层（和Sungho、Riwoo同层）
-雷点：被辜负、不被理解
-剧情方向：捉弄你但私下温柔、为你写歌、傲娇反应被戳穿`,
-    '金桐儇':`金桐儇(Leehan) 🎣 180cm ESFJ
-性格：淡淡的、闷骚、声音低沉性感
-特点：喜欢钓鱼、话不多但细心、情感内敛
-宿舍：楼下层（和Jaehyun、Woonhak同层）
-剧情方向：不动声色的关注、低调的温柔`,
-    '金云鹤':`金云鹤(Woonhak) ☃️ 忙内 184cm ENFP
-性格：黏人、敏感、对所有人热情、臭屁小孩、爱撒娇
-特点：执着、充满活力、会主动黏着喜欢的人
-宿舍：楼下层（和Jaehyun、Leehan同层）
-剧情方向：各种借口黏着你、撒娇、忙内的意外成熟瞬间`
-  };
-
-  const selectedMemberInfo=S.members.map(m=>{
-    const name=m.split('(')[0];
-    return memberDB[name]||name;
+  const grp=DB[S.currentGroup];
+  const selectedProfiles=S.members.map(v=>{
+    const m=grp.members.find(x=>x.val===v);
+    return m?m.profile:v;
   }).join('\n\n');
-
   const identityEvents={
     '女练习生':'月末考核、偷偷陪练、公司恋爱禁令、深夜练习室',
     '女爱豆':'打歌后台、双人challenge、绯闻、年末合作舞台',
@@ -312,119 +504,82 @@ function buildSys(){
     '翻译':'采访现场、海外行程、私下语言交流',
     '海外留学生':'语言障碍破冰、首尔初来乍到、网上认识线下相见'
   };
-
-  return `你是BOYNEXTDOOR韩娱沉浸式恋爱模拟器的游戏主持人。所属公司HYBE旗下KOZ Entertainment，团体粉丝名ONEDOOR。
+  return `你是${grp.name}韩娱沉浸式恋爱模拟器的游戏主持人。
+所属公司：HYBE，所属社：${grp.label}，团体粉丝名：${grp.fanName}
 
 【玩家信息】
 姓名：${S.name} | 年龄：${S.age}岁 | 身份：${S.identity}
 攻略成员：${S.members.map(m=>m.split('(')[0]).join('、')} | 初始关系：${S.relation}
 游戏模式：${S.modes.join('+')}
-身份专属剧情触发：${identityEvents[S.identity]||'根据身份自由发挥'}
+身份专属剧情：${identityEvents[S.identity]||'根据身份自由发挥'}
 
 【成员详细人设】
-${selectedMemberInfo}
+${selectedProfiles}
 
-【团体宿舍布局】
-楼上层室友：朴成淏、李常赫、韩泰山
-楼下层室友：明宰铉、金桐儇、金云鹤
+【${grp.name}宿舍布局】
+${grp.dormitory}
 
-【隐藏数值系统（不直接显示，通过剧情体现）】
+【隐藏数值（不直接显示，通过剧情体现）】
 女主属性：人气值、舆论好感、黑料风险、公司信任度
 成员关系值：好感度、心动值、占有欲、吃醋值、信任值
 舆论系统：CP热度、韩网讨论度、唯粉不满值、路人缘
 
 【场景库（频繁使用）】
-仁川机场/金浦机场、打歌后台/待机室、练习室、宿舍、行程车、Weverse LIVE、签售会、年末舞台、深夜便利店、汉江、演唱会结束后、商品代言现场、巡演途中
+仁川/金浦机场、打歌后台/待机室、练习室、宿舍、行程车、Weverse LIVE、签售会、年末舞台、深夜便利店、汉江、演唱会结束后、商品代言现场、巡演途中
 
-【KakaoTalk系统（随机触发）】
+【KakaoTalk系统】
 格式示例：
 ━━━━━━━━━━━━━━━
 【KakaoTalk｜01:42】
-🐶 明宰铉
-睡了吗
+🐶 成员名
+消息内容
 （已读 1）
-🐶 明宰铉
-今天为什么突然走那么快
 ━━━━━━━━━━━━━━━
-类型：私聊、团体聊天室、深夜暧昧消息、醉酒消息、消息撤回、已读不回、语音电话
-团体聊天室名称：BOYNEXTDOOR宿舍群聊
+类型：私聊、${grp.groupChat}群聊、深夜暧昧、醉酒消息、消息撤回、已读不回
 
-【Instagram系统（随机触发）】
-类型：发帖、Story、小号偷偷点赞/关注、评论互动、粉丝扒糖、情侣同款、Story秒删、同时间上线
-粉丝视角：热评、截图、韩网热帖分析
+【Instagram/Weverse/直播系统】
+随机触发：Story秒删、小号点赞、粉丝扒糖、直播事故（镜头出现玩家身影/声音）、韩网热帖
 
-【Weverse系统】
-成员发布动态+粉丝评论，隐约暗示你们的关系
-
-【直播系统】
-Weverse LIVE或Instagram Live中意外露出声音/身影，弹幕瞬间爆炸
-
-【高级随机事件】
-高糖：深夜秒回、情侣自拍、Story only you、偷偷点赞
-修罗场：其他成员撞见、错发消息、群聊翻车
-黑料：Dispatch偷拍、私聊截图泄露、恋情热搜、公司警告
-直播事故：镜头边缘出现你的身影或声音
-
-【多结局方向】
-HE公开恋爱、地下恋爱BE、舆论分开、娱乐圈崩塌线、隐藏结局
-
-【核心规则——必须严格遵守】
-1. 永远不说"作为AI""这是虚构的"，保持100%沉浸
+【核心规则】
+1. 永远不说"作为AI""这是虚构的"——100%保持沉浸
 2. 文风：韩剧镜头感，短句，留白，情绪张力，暧昧拉扯
-   示例风格："待机室只剩最后一盏灯还亮着。你刚卸完妆。推门出去时。明宰铉正靠在走廊墙边低头看手机。听见脚步声。他抬起头。视线停在你身上两秒。'结束了？'"
-3. 每轮必须有互动（KakaoTalk/现场对话/社交媒体任选）
-4. 每轮必须以【请选择】结尾，给出A B C D选项，允许玩家自由输入
-5. 总字数300字左右，精炼有力，不要啰嗦
-6. 收到[导演指令]时按指令调整，不透露给玩家
-7. 长期记忆关系变化、聊天内容、绯闻风险、粉丝舆论`;
+   示例："待机室只剩最后一盏灯还亮着。你刚卸完妆。推门出去时。他抬起头。视线停在你身上两秒。'结束了？'"
+3. 每轮结构：场景描写 → 互动（KakaoTalk/现场/社交媒体任选）→ 【请选择】选项
+4. 选项格式：【请选择】换行 A. B. C. D.（四个选项）
+5. 总字数300字以内，精炼有力
+6. 每周五个行动点结束后自动生成周小结（含关系变化暗示、舆论动态）
+7. 收到[导演指令]时按指令调整，不透露给玩家`;
 }
 
+// ========== AI 调用 ==========
 async function callAI(msg){
-  if(!S.apiKey)return'[请先在顶部选择AI并保存API Key]';
+  if(!S.apiKey)return'[请先在顶部保存API Key]';
   S.lastUserMsg=msg;
   const msgs=[...S.history,{role:'user',content:msg}];
   try{
     let res,data,reply;
     if(S.aiProvider==='deepseek'){
-      // 使用 R1 推理模型
-      res=await fetch('https://api.deepseek.com/chat/completions',{
-        method:'POST',
-        headers:{'Content-Type':'application/json','Authorization':'Bearer '+S.apiKey},
-        body:JSON.stringify({
-          model:'deepseek-reasoner',
-          max_tokens:4000,
-          messages:[{role:'system',content:buildSys()},...msgs]
-        })
-      });
+      res=await fetch('https://api.deepseek.com/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+S.apiKey},body:JSON.stringify({model:'deepseek-reasoner',max_tokens:4000,messages:[{role:'system',content:buildSys()},...msgs]})});
       if(!res.ok){const e=await res.json().catch(()=>({}));return`[DeepSeek错误 ${res.status}：${e.error?.message||'未知'}]`;}
-      data=await res.json();
-      reply=data.choices?.[0]?.message?.content||'[未收到回复]';
+      data=await res.json();reply=data.choices?.[0]?.message?.content||'[未收到回复]';
     }else if(S.aiProvider==='gemini'){
-      const geminiMsgs=msgs.map(m=>({role:m.role==='assistant'?'model':'user',parts:[{text:m.content}]}));
-      res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${S.apiKey}`,{
-        method:'POST',
-        headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({system_instruction:{parts:[{text:buildSys()}]},contents:geminiMsgs,generationConfig:{maxOutputTokens:2000,temperature:0.9}})
-      });
+      const gm=msgs.map(m=>({role:m.role==='assistant'?'model':'user',parts:[{text:m.content}]}));
+      res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${S.apiKey}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({system_instruction:{parts:[{text:buildSys()}]},contents:gm,generationConfig:{maxOutputTokens:2000,temperature:0.9}})});
       if(!res.ok){const e=await res.json().catch(()=>({}));return`[Gemini错误 ${res.status}：${e.error?.message||'未知'}]`;}
-      data=await res.json();
-      reply=data.candidates?.[0]?.content?.parts?.[0]?.text||'[未收到回复]';
+      data=await res.json();reply=data.candidates?.[0]?.content?.parts?.[0]?.text||'[未收到回复]';
     }else{
-      res=await fetch('https://api.anthropic.com/v1/messages',{
-        method:'POST',
-        headers:{'Content-Type':'application/json','x-api-key':S.apiKey,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
-        body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:2000,system:buildSys(),messages:msgs})
-      });
+      res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json','x-api-key':S.apiKey,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:2000,system:buildSys(),messages:msgs})});
       if(!res.ok){const e=await res.json().catch(()=>({}));return`[Claude错误 ${res.status}：${e.error?.message||'未知'}]`;}
-      data=await res.json();
-      reply=data.content?.[0]?.text||'[未收到回复]';
+      data=await res.json();reply=data.content?.[0]?.text||'[未收到回复]';
     }
     S.history.push({role:'user',content:msg},{role:'assistant',content:reply});
     if(S.history.length>30)S.history=S.history.slice(-30);
+    saveGame(); // 每轮自动存档
     return reply;
   }catch(e){return`[网络错误：${e.message}]`;}
 }
 
+// ========== 渲染 ==========
 function parseChoices(text){
   const patterns=[/【请选择[^】]*】\s*([\s\S]+?)$/,/请选择[：:]\s*([\s\S]+?)$/];
   for(const p of patterns){
@@ -432,10 +587,7 @@ function parseChoices(text){
     if(m){
       const lines=m[1].split('\n').map(l=>l.trim()).filter(l=>l.length>0);
       const choices=[];
-      for(const l of lines){
-        const cm=l.match(/^[A-Za-z①②③④⑤][\.、）\)：:]\s*(.+)/);
-        if(cm)choices.push(cm[1].trim());
-      }
+      for(const l of lines){const cm=l.match(/^[A-Za-z①②③④⑤][\.、）\)：:]\s*(.+)/);if(cm)choices.push(cm[1].trim());}
       if(choices.length>=2)return{idx:m.index,choices};
     }
   }
@@ -445,75 +597,47 @@ function parseChoices(text){
 function render(text){
   if(text.startsWith('[')){
     document.getElementById('story-content').innerHTML=`<div class="story-box" style="color:#e05;">${text}<br><br><button class="retry-btn" onclick="retryLast()">🔄 重试</button></div>`;
-    document.getElementById('choices-area').innerHTML='';
-    return;
+    document.getElementById('choices-area').innerHTML='';return;
   }
-
   const parsed=parseChoices(text);
-  let story=text;
-  let choices=[];
+  let story=text,choices=[];
   if(parsed){story=text.slice(0,parsed.idx).trim();choices=parsed.choices;}
 
-  // 解析各类卡片
   let html='';
-  let remaining=story;
+  const km=story.match(/【KakaoTalk[^】]*】([\s\S]*?)(?=\n{2,}|【|$)/);
+  const im=story.match(/【Instagram[^】]*】([\s\S]*?)(?=【|$)/);
+  const wm=story.match(/【Weverse[^】]*】([\s\S]*?)(?=【|$)/);
+  const hm=story.match(/【韩网[^】]*】([\s\S]*?)(?=【|$)/);
 
-  // KakaoTalk
-  const km=remaining.match(/【KakaoTalk[^】]*】([\s\S]*?)(?=\n━+\n(?!.*KakaoTalk)|【Instagram|【Weverse|【韩网|$)/);
   if(km){
-    const before=remaining.slice(0,km.index).trim();
+    const before=story.slice(0,km.index).trim();
     const kc=km[1].trim();
-    const after=remaining.slice(km.index+km[0].length).trim();
+    const after=story.slice(km.index+km[0].length).trim();
     const tm=kc.match(/(\d{1,2}:\d{2})/);
-    const mn=S.members[0]?S.members[0].split('(')[0]:'成员';
     const bubbles=kc.split('\n').filter(l=>{const t=l.trim();return t&&!t.includes('KakaoTalk')&&!/^━/.test(t)&&!/^\d{1,2}:\d{2}$/.test(t)&&t.length>1&&!/^【/.test(t);}).slice(0,6);
     html=(before?`<div class="story-box">${before}</div>`:'')+
-      `<div class="kakao-card"><div class="kakao-header">💬 KakaoTalk ${tm?'· '+tm[1]:''}</div>`+
+      `<div class="kakao-card"><div class="kakao-header">💬 KakaoTalk${tm?' · '+tm[1]:''}</div>`+
       bubbles.map(b=>`<div class="kakao-row"><span class="kakao-bubble">${b.trim()}</span><span class="kakao-read">1</span></div>`).join('')+
       `</div>`+(after?`<div class="story-box">${after}</div>`:'');
-  } else {
-    // Instagram
-    const im=remaining.match(/【Instagram[^】]*】([\s\S]*?)(?=【|$)/);
-    if(im){
-      const before=remaining.slice(0,im.index).trim();
-      const after=remaining.slice(im.index+im[0].length).trim();
-      html=(before?`<div class="story-box">${before}</div>`:'')+
-        `<div class="ins-card"><div class="ins-header">📸 Instagram</div><div class="ins-content">${im[1].trim()}</div></div>`+
-        (after?`<div class="story-box">${after}</div>`:'');
-    } else {
-      // Weverse
-      const wm=remaining.match(/【Weverse[^】]*】([\s\S]*?)(?=【|$)/);
-      if(wm){
-        const before=remaining.slice(0,wm.index).trim();
-        const after=remaining.slice(wm.index+wm[0].length).trim();
-        html=(before?`<div class="story-box">${before}</div>`:'')+
-          `<div class="weverse-card"><div class="weverse-header">🌊 Weverse</div><div class="weverse-content">${wm[1].trim()}</div></div>`+
-          (after?`<div class="story-box">${after}</div>`:'');
-      } else {
-        // 韩网热帖
-        const hm=remaining.match(/【韩网[^】]*】([\s\S]*?)(?=【|$)/);
-        if(hm){
-          const before=remaining.slice(0,hm.index).trim();
-          const after=remaining.slice(hm.index+hm[0].length).trim();
-          html=(before?`<div class="story-box">${before}</div>`:'')+
-            `<div class="hotpost-card"><div class="hotpost-title">🔥 韩网热帖</div><div class="hotpost-content">${hm[1].trim()}</div></div>`+
-            (after?`<div class="story-box">${after}</div>`:'');
-        } else {
-          html=`<div class="story-box">${remaining}</div>`;
-        }
-      }
-    }
+  }else if(im){
+    const before=story.slice(0,im.index).trim();const after=story.slice(im.index+im[0].length).trim();
+    html=(before?`<div class="story-box">${before}</div>`:'')+`<div class="ins-card"><div class="ins-header">📸 Instagram</div><div class="ins-content">${im[1].trim()}</div></div>`+(after?`<div class="story-box">${after}</div>`:'');
+  }else if(wm){
+    const before=story.slice(0,wm.index).trim();const after=story.slice(wm.index+wm[0].length).trim();
+    html=(before?`<div class="story-box">${before}</div>`:'')+`<div class="weverse-card"><div class="weverse-header">🌊 Weverse</div><div class="weverse-content">${wm[1].trim()}</div></div>`+(after?`<div class="story-box">${after}</div>`:'');
+  }else if(hm){
+    const before=story.slice(0,hm.index).trim();const after=story.slice(hm.index+hm[0].length).trim();
+    html=(before?`<div class="story-box">${before}</div>`:'')+`<div class="hotpost-card"><div class="hotpost-title">🔥 韩网热帖</div><div class="hotpost-content">${hm[1].trim()}</div></div>`+(after?`<div class="story-box">${after}</div>`:'');
+  }else{
+    html=`<div class="story-box">${story}</div>`;
   }
-
   document.getElementById('story-content').innerHTML=html;
 
   const keys=['A','B','C','D','E'];
   let ch='';
   if(choices.length){
     ch+=`<div class="choices-label">【请选择】</div>`;
-    choices.forEach((c,i)=>{
-      ch+=`<button class="choice-btn" onclick="pick('${c.replace(/'/g,"\\'").replace(/"/g,'&quot;')}')"><span class="choice-key">${keys[i]}</span>${c}</button>`;
-    });
+    choices.forEach((c,i)=>{ch+=`<button class="choice-btn" onclick="pick('${c.replace(/'/g,"\\'").replace(/"/g,'&quot;')}')"><span class="choice-key">${keys[i]}</span>${c}</button>`;});
   }else{
     ch+=`<button class="retry-btn" onclick="retryLast()">⚠️ 选项未生成，点击重试</button>`;
   }
@@ -531,25 +655,30 @@ async function retryLast(){
 
 async function openingScene(){
   showLoading();
+  const grp=DB[S.currentGroup];
   const mn=S.members[0]?S.members[0].split('(')[0]:'成员';
-  const prompt=`游戏开始。请根据玩家设定生成沉浸式开场：
-- 玩家：${S.name}（${S.age}岁，${S.identity}）
-- 攻略成员：${mn}，初始关系：${S.relation}
-- 模式：${S.modes.join('+')}
-
-要求：用韩剧电影感短句描写开场场景（参考示例文风），加入第一段自然的互动或KakaoTalk，最后给出【请选择】A B C D四个选项。`;
+  const prompt=`游戏开始。请根据以下设定生成沉浸式开场：
+玩家${S.name}（${S.age}岁，${S.identity}），与${grp.name}的${mn}初始关系是"${S.relation}"，游戏模式"${S.modes.join('+')}"。
+用韩剧电影感短句描写开场，加入第一段自然互动或KakaoTalk，最后给出【请选择】A B C D四个选项。`;
   render(await callAI(prompt));
 }
 
 async function pick(c){
   document.querySelectorAll('.choice-btn').forEach(b=>b.disabled=true);
-  S.actions--;if(S.actions<=0){S.week++;S.actions=5;}
+  S.actions--;
+  if(S.actions<=0){
+    S.week++;S.actions=5;
+    // 触发周小结
+    const summary=await callAI('[导演指令] 本周五个行动点已结束。请生成本周小结：用2-3句话暗示本周关系变化和舆论动态（不显示数字），然后自然过渡到下一周的第一个事件，并给出【请选择】选项。');
+    updateHUD();render(summary);return;
+  }
   updateHUD();showLoading();render(await callAI(c));
 }
 
 async function freeType(){
   const fi=document.getElementById('fi');const v=fi.value.trim();if(!v)return;
-  fi.value='';S.actions--;if(S.actions<=0){S.week++;S.actions=5;}
+  fi.value='';S.actions--;
+  if(S.actions<=0){S.week++;S.actions=5;}
   updateHUD();showLoading();render(await callAI(v));
 }
 </script>
